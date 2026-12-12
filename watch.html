@@ -136,9 +136,7 @@
       margin-bottom: 4px;
     }
 
-    body[data-device="desktop"] .movie-title {
-      font-size: 24px;
-    }
+    body[data-device="desktop"] .movie-title { font-size: 24px; }
 
     .movie-meta {
       font-size: 12px;
@@ -151,9 +149,7 @@
       flex-wrap: wrap;
     }
 
-    body[data-device="desktop"] .pc-actions {
-      display: flex;
-    }
+    body[data-device="desktop"] .pc-actions { display: flex; }
 
     .action-btn {
       padding: 8px 13px;
@@ -187,53 +183,17 @@
       transition: aspect-ratio 0.2s ease;
     }
 
-    .screen video,
-    .screen iframe {
+    .screen video {
       width: 100%;
       height: 100%;
-      border: none;
       outline: none;
-    }
-
-    .custom-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
-
-    input {
-      flex: 1;
-      min-width: 220px;
-      padding: 11px 14px;
-      border-radius: 11px;
-      border: 1px solid var(--line);
-      background: #08080d;
-      color: #fff;
-      font-size: 13px;
-      outline: none;
-    }
-
-    input:focus { border-color: var(--red); }
-
-    .play-btn {
-      padding: 11px 18px;
-      border: none;
-      border-radius: 11px;
-      background: var(--red);
-      color: #fff;
-      font-weight: bold;
-      font-size: 13px;
-      cursor: pointer;
     }
 
     .msg {
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 13px;
       color: #fca5a5;
-      min-height: 18px;
+      min-height: 20px;
     }
   </style>
 </head>
@@ -264,11 +224,6 @@
         جاري تجهيز المشغل...
       </div>
 
-      <div class="custom-bar">
-        <input type="url" id="customUrl" placeholder="أو الصق رابط فيديو مباشر / تضمين لتشغيله هنا..." />
-        <button type="button" class="play-btn" onclick="loadCustom()">تشغيل الرابط</button>
-      </div>
-
       <div class="msg" id="msg"></div>
     </div>
   </div>
@@ -278,7 +233,7 @@
     const title = params.get("title") || "مشاهدة مباشرة";
     const type = params.get("type") || "محتوى";
     const meta = params.get("meta") || "";
-    const initialSrc = params.get("src") || "";
+    const fileParam = params.get("file") || "";
     const passedDevice = params.get("device");
 
     function detectDevice() {
@@ -305,7 +260,6 @@
       desktop: "واجهة الكمبيوتر الموسّعة"
     };
     document.getElementById("deviceTag").textContent = labels[activeDevice];
-
     document.getElementById("movieTitle").textContent = title;
     document.getElementById("movieMeta").textContent = meta ? `${type} • ${meta}` : type;
 
@@ -324,42 +278,25 @@
       }
     }
 
-    function renderMedia(rawUrl) {
+    function initPlayer() {
       const screen = document.getElementById("screen");
       const msg = document.getElementById("msg");
       msg.textContent = "";
 
-      if (!rawUrl) {
-        screen.innerHTML = "اختر عملاً من الصفحة الرئيسية أو الصق رابطاً في الخانة بالأسفل.";
+      const cleanFile = fileParam.replace(/^\/+/, "");
+      if (!cleanFile || cleanFile.includes("..")) {
+        screen.innerHTML = "لم يتم تحديد ملف فيديو صالح.";
         return;
       }
 
-      let safeUrl = "";
-      try {
-        const parsed = new URL(rawUrl.trim());
-        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
-          msg.textContent = "الرابط يجب أن يبدأ بـ https:// أو http://";
-          return;
-        }
-        safeUrl = parsed.href;
-      } catch {
-        msg.textContent = "صيغة الرابط غير صحيحة.";
-        return;
-      }
-
-      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(safeUrl)) {
-        screen.innerHTML = `<video src="${safeUrl}" controls autoplay playsinline></video>`;
-      } else {
-        screen.innerHTML = `<iframe src="${safeUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-        msg.textContent = "إذا لم يظهر الفيديو داخل الإطار، فقد يمنع المصدر التشغيل الخارجي.";
-      }
+      screen.innerHTML = `<video id="vid" src="${cleanFile}" controls autoplay playsinline></video>`;
+      const vid = document.getElementById("vid");
+      vid.addEventListener("error", () => {
+        msg.textContent = `ملف الفيديو (${cleanFile}) غير مرفوع بعد داخل المستودع. ارفع ملف ${cleanFile} بنفس الاسم بجانب index.html و watch.html ليشتغل لحاله.`;
+      });
     }
 
-    function loadCustom() {
-      renderMedia(document.getElementById("customUrl").value);
-    }
-
-    renderMedia(initialSrc);
+    initPlayer();
   </script>
 </body>
 </html>
