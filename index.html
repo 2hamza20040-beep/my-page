@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HAMZA CINEMA | سريع وبدون إعلانات</title>
+  <title>HAMZA CINEMA | مشغل مباشر بدون إعلانات</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -14,7 +14,7 @@
       --red-dark: #99060d;
       --text: #ffffff;
       --muted: #9ca3af;
-      --border: rgba(229, 9, 20, 0.25);
+      --border: rgba(229, 9, 20, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,7 +31,7 @@
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background: radial-gradient(circle at top, rgba(229, 9, 20, 0.22), #050507 65%);
+      background: radial-gradient(circle at top, rgba(229, 9, 20, 0.24), #050507 65%);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -279,7 +279,7 @@
       position: fixed;
       inset: 0;
       z-index: 900;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.88);
       justify-content: center;
       align-items: center;
       padding: 18px;
@@ -289,7 +289,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 600px;
+      max-width: 640px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -322,18 +322,27 @@
       gap: 12px;
     }
 
-    iframe {
+    video.player {
       width: 100%;
-      aspect-ratio: 16/9;
-      border: none;
+      max-height: 360px;
       border-radius: 12px;
       background: #000;
+      outline: none;
     }
 
     .story {
       color: #d1d5db;
       font-size: 14px;
       line-height: 1.7;
+    }
+
+    .note-box {
+      font-size: 12px;
+      color: #fca5a5;
+      background: rgba(229, 9, 20, 0.12);
+      border: 1px solid rgba(229, 9, 20, 0.28);
+      padding: 10px 12px;
+      border-radius: 10px;
     }
   </style>
 </head>
@@ -343,7 +352,7 @@
   <div class="gate" id="gate">
     <form class="gate-box" id="gateForm">
       <div class="logo">HAMZA <span>CINEMA</span></div>
-      <p class="gate-sub">خفيف، سريع، وبدون إعلانات. اكتب اسمك للدخول.</p>
+      <p class="gate-sub">مشغل مباشر داخل الموقع بدون إعلانات. اكتب اسمك للدخول.</p>
       <input type="text" id="nameInput" placeholder="اكتب اسمك..." required style="margin-bottom:12px; text-align:center;" />
       <button type="submit" class="btn-red">دخول 🎬</button>
     </form>
@@ -357,7 +366,7 @@
     </div>
     <div class="top-actions">
       <input type="text" class="search-input" id="searchInput" placeholder="بحث سريع..." oninput="render()" />
-      <button class="btn-add" onclick="openAddModal()">+ إضافة فيلم</button>
+      <button class="btn-add" onclick="openAddModal()">+ إضافة عمل</button>
     </div>
   </header>
 
@@ -374,7 +383,7 @@
     <div class="grid" id="grid"></div>
   </div>
 
-  <!-- نافذة المشاهدة -->
+  <!-- نافذة المشاهدة المباشرة داخل الصفحة -->
   <div class="modal" id="watchModal" onclick="if(event.target===this) closeWatch()">
     <div class="modal-box">
       <div class="modal-head">
@@ -382,21 +391,22 @@
         <button class="x-btn" onclick="closeWatch()">✕</button>
       </div>
       <div class="modal-body">
-        <iframe id="wFrame" src="" allowfullscreen></iframe>
+        <video class="player" id="wVideo" controls playsinline preload="metadata"></video>
         <p class="story" id="wStory"></p>
+        <div class="note-box" id="wNote" style="display:none;"></div>
       </div>
     </div>
   </div>
 
-  <!-- نافذة إضافة فيلم سريع -->
+  <!-- نافذة إضافة عمل -->
   <div class="modal" id="addModal" onclick="if(event.target===this) closeAddModal()">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>إضافة فيلم أو مسلسل جديد</h3>
+        <h3>إضافة عمل جديد</h3>
         <button class="x-btn" onclick="closeAddModal()">✕</button>
       </div>
       <form class="modal-body" id="addForm">
-        <input type="text" id="mTitle" placeholder="اسم الفيلم أو المسلسل" required />
+        <input type="text" id="mTitle" placeholder="اسم الفيلم أو المقطع" required />
         <select id="mCat">
           <option value="action">أكشن</option>
           <option value="scifi">خيال علمي</option>
@@ -404,8 +414,8 @@
         </select>
         <input type="text" id="mYear" placeholder="السنة (مثال: 2026)" value="2026" />
         <input type="text" id="mRate" placeholder="التقييم (مثال: 9.0)" value="9.0" />
-        <input type="url" id="mPoster" placeholder="رابط صورة البوستر (اختياري)" />
-        <input type="url" id="mTrailer" placeholder="رابط يوتيوب Embed (اختياري)" />
+        <input type="text" id="mVideo" placeholder="اسم ملف الفيديو في المستودع (مثال: film1.mp4)" />
+        <input type="text" id="mPoster" placeholder="اسم ملف الصورة في المستودع (مثال: poster1.jpg)" />
         <textarea id="mStory" rows="2" placeholder="نبذة مختصرة..."></textarea>
         <button type="submit" class="btn-red">حفظ في القائمة</button>
       </form>
@@ -416,57 +426,45 @@
     const defaultMovies = [
       {
         id: 1,
-        title: "Red Shadow | الظل الأحمر",
+        title: "الظل الأحمر",
         cat: "action",
         catName: "أكشن",
         year: "2026",
         rate: "9.1",
-        poster: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=500&q=75",
-        trailer: "https://www.youtube.com/embed/EXeTwQWrcwY",
-        story: "مطاردة سريعة ومشوقة في قلب المدينة."
+        poster: "poster1.jpg",
+        video: "movie1.mp4",
+        story: "يعمل عبر مشغل <video> المدمج مباشرة داخل الموقع بدون إعلانات. ارفع ملف movie1.mp4 و poster1.jpg داخل المستودع ليظهر الفيديو هنا."
       },
       {
         id: 2,
-        title: "Beyond Orbit | ما وراء المجرة",
+        title: "ما وراء المجرة",
         cat: "scifi",
         catName: "خيال علمي",
         year: "2026",
         rate: "8.9",
-        poster: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=500&q=75",
-        trailer: "https://www.youtube.com/embed/zSWdZVtXT7E",
-        story: "رحلة استكشاف فضائية نحو المجهول."
+        poster: "poster2.jpg",
+        video: "movie2.mp4",
+        story: "مشغل فيديو مدمج داخل النافذة بدون مغادرة الموقع."
       },
       {
         id: 3,
-        title: "Night Kings | ملوك الليل",
+        title: "ملوك الليل",
         cat: "series",
         catName: "مسلسلات",
         year: "2025",
         rate: "9.4",
-        poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=75",
-        trailer: "https://www.youtube.com/embed/HhesaQXLuRY",
-        story: "صراع نفوذ وتشويق مستمر."
-      },
-      {
-        id: 4,
-        title: "Zero Code | الشفرة الصفرية",
-        cat: "scifi",
-        catName: "خيال علمي",
-        year: "2026",
-        rate: "9.0",
-        poster: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=500&q=75",
-        trailer: "https://www.youtube.com/embed/vKQi3bBA1y8",
-        story: "خوارزمية غامضة تغير قواعد اللعبة."
+        poster: "poster3.jpg",
+        video: "movie3.mp4",
+        story: "عرض مباشر داخل الصفحة بواجهة سوداء وحمراء."
       }
     ];
 
-    let movies = JSON.parse(localStorage.getItem("hc_movies_v1")) || defaultMovies;
-    let favs = JSON.parse(localStorage.getItem("hc_favs_v1") || "[]");
+    let movies = JSON.parse(localStorage.getItem("hc_local_v2")) || defaultMovies;
+    let favs = JSON.parse(localStorage.getItem("hc_favs_v2") || "[]");
     let currentCat = "all";
 
-    // دخول سريع
     const gate = document.getElementById("gate");
-    const savedName = localStorage.getItem("hc_user_v1");
+    const savedName = localStorage.getItem("hc_user_v2");
     if (savedName) {
       document.getElementById("userBadge").textContent = `👤 ${savedName}`;
       gate.classList.add("hide");
@@ -476,7 +474,7 @@
       e.preventDefault();
       const n = document.getElementById("nameInput").value.trim();
       if (!n) return;
-      localStorage.setItem("hc_user_v1", n);
+      localStorage.setItem("hc_user_v2", n);
       document.getElementById("userBadge").textContent = `👤 ${n}`;
       gate.classList.add("hide");
     });
@@ -491,7 +489,7 @@
     function toggleFav(e, id) {
       e.stopPropagation();
       favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
-      localStorage.setItem("hc_favs_v1", JSON.stringify(favs));
+      localStorage.setItem("hc_favs_v2", JSON.stringify(favs));
       render();
     }
 
@@ -509,7 +507,7 @@
       });
 
       if (!list.length) {
-        grid.innerHTML = `<p style="color:#9ca3af; grid-column:1/-1; text-align:center; padding:24px;">ما فيه عناصر هنا حالياً.</p>`;
+        grid.innerHTML = `<p style="color:#9ca3af; grid-column:1/-1; text-align:center; padding:24px;">لا توجد عناصر هنا حالياً.</p>`;
         return;
       }
 
@@ -518,7 +516,7 @@
         return `
           <div class="card" onclick="openWatch(${m.id})">
             <div class="poster">
-              <img src="${m.poster}" alt="${m.title}" loading="lazy" />
+              <img src="${m.poster}" alt="${m.title}" loading="lazy" onerror="this.style.display='none'" />
               <span class="rate">⭐ ${m.rate}</span>
               <button class="fav ${isFav ? 'active' : ''}" onclick="toggleFav(event, ${m.id})">${isFav ? '❤️' : '🤍'}</button>
             </div>
@@ -534,15 +532,29 @@
     function openWatch(id) {
       const m = movies.find(x => x.id === id);
       if (!m) return;
+      const vid = document.getElementById("wVideo");
+      const note = document.getElementById("wNote");
+
       document.getElementById("wTitle").textContent = `${m.title} (${m.year})`;
-      document.getElementById("wFrame").src = m.trailer || "";
       document.getElementById("wStory").textContent = m.story || "بدون وصف.";
+      note.style.display = "none";
+
+      vid.src = m.video || "";
+      vid.load();
+      vid.onerror = () => {
+        note.style.display = "block";
+        note.textContent = `ملف الفيديو (${m.video || "غير محدد"}) غير مرفوع بعد في المستودع أو بصيغة غير مدعومة في المتصفح. ارفع ملف MP4 بنفس الاسم داخل المستودع ليشتغل مباشرة.`;
+      };
+
       document.getElementById("watchModal").classList.add("open");
     }
 
     function closeWatch() {
+      const vid = document.getElementById("wVideo");
+      vid.pause();
+      vid.removeAttribute("src");
+      vid.load();
       document.getElementById("watchModal").classList.remove("open");
-      document.getElementById("wFrame").src = "";
     }
 
     function openAddModal() {
@@ -564,13 +576,13 @@
         cat,
         catName: catLabels[cat],
         year: document.getElementById("mYear").value.trim() || "2026",
-        rate: document.getElementById("mRate").value.trim() || "8.5",
-        poster: document.getElementById("mPoster").value.trim() || "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=500&q=75",
-        trailer: document.getElementById("mTrailer").value.trim() || "https://www.youtube.com/embed/EXeTwQWrcwY",
-        story: document.getElementById("mStory").value.trim() || "عمل مميز مضاف حديثاً."
+        rate: document.getElementById("mRate").value.trim() || "9.0",
+        poster: document.getElementById("mPoster").value.trim() || "poster1.jpg",
+        video: document.getElementById("mVideo").value.trim() || "movie1.mp4",
+        story: document.getElementById("mStory").value.trim() || "عمل مضاف في القائمة."
       };
       movies.unshift(newMovie);
-      localStorage.setItem("hc_movies_v1", JSON.stringify(movies));
+      localStorage.setItem("hc_local_v2", JSON.stringify(movies));
       e.target.reset();
       closeAddModal();
       render();
