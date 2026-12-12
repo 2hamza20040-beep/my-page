@@ -3,305 +3,151 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة حمزة | الصفحة الخاصة</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <title>⚠️ فحص أمني طارئ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-dark: #07090e;
-      --card-bg: rgba(17, 22, 34, 0.72);
-      --gold: #d4af37;
-      --gold-light: #f3d98b;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-glass: rgba(212, 175, 55, 0.22);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Cairo', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background: #07090e;
+      color: #f8fafc;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      overflow-x: hidden;
-      position: relative;
       padding: 20px;
     }
-
-    /* إضاءات خلفية فخمة */
-    .glow-1, .glow-2 {
-      position: fixed;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      filter: blur(110px);
-      z-index: 0;
-      pointer-events: none;
-    }
-    .glow-1 {
-      background: rgba(212, 175, 55, 0.16);
-      top: -80px;
-      right: -80px;
-    }
-    .glow-2 {
-      background: rgba(56, 189, 248, 0.12);
-      bottom: -80px;
-      left: -80px;
-    }
-
-    /* البطاقة الرئيسية */
-    .container {
-      position: relative;
-      z-index: 1;
+    .box {
       width: 100%;
-      max-width: 480px;
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-glass);
-      border-radius: 28px;
-      padding: 36px 28px;
+      max-width: 440px;
+      background: rgba(18, 23, 36, 0.9);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 24px;
+      padding: 28px;
       text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      animation: fadeUp 0.9s ease forwards;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
     }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* الشعار الدائري */
-    .avatar-ring {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 18px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, var(--gold), #785a14, var(--gold-light));
-      box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
-    }
-
-    .avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #0d111a;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 34px;
-      font-weight: 900;
-      color: var(--gold-light);
-      letter-spacing: 1px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      color: var(--gold-light);
-      font-size: 12px;
-      font-weight: 700;
+    .icon {
+      font-size: 48px;
       margin-bottom: 12px;
+      animation: pulse 1.2s infinite;
     }
-
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
     h1 {
-      font-size: 28px;
+      font-size: 22px;
       font-weight: 900;
-      margin-bottom: 8px;
-      background: linear-gradient(to left, #ffffff, var(--gold-light));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #f87171;
+      margin-bottom: 10px;
     }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 15px;
-      line-height: 1.7;
-      margin-bottom: 24px;
-    }
-
-    /* شريط الوقت والحالة */
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 24px;
-      font-size: 13px;
-    }
-
-    .status-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #4ade80;
-      font-weight: 700;
-    }
-
-    .status-dot::before {
-      content: "";
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 10px #4ade80;
-    }
-
-    #clock {
-      color: var(--gold-light);
-      font-weight: 700;
-      direction: ltr;
-    }
-
-    /* الأزرار الفخمة */
-    .links {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-decoration: none;
-      padding: 14px 18px;
-      border-radius: 16px;
-      font-weight: 700;
-      font-size: 15px;
-      transition: all 0.28s ease;
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-main);
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold);
-      background: rgba(212, 175, 55, 0.12);
-      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.16);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--gold), #b68d21);
-      color: #090b10;
-      border: none;
-      font-weight: 900;
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #090b10;
-    }
-
-    .footer {
-      margin-top: 26px;
-      font-size: 12px;
-      color: var(--text-muted);
-      opacity: 0.8;
-    }
-
-    /* رسالة تفاعلية */
-    #toast {
-      margin-top: 16px;
+    p {
+      color: #cbd5e1;
       font-size: 14px;
-      color: var(--gold-light);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .bar-wrap {
+      width: 100%;
+      height: 14px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ef4444, #f59e0b);
+      transition: width 0.25s ease;
+    }
+    #status {
+      font-size: 13px;
+      color: #fbbf24;
+      font-weight: 700;
       min-height: 22px;
-      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      background: #ef4444;
+      color: #fff;
+      transition: 0.2s;
+    }
+    .btn:hover { background: #dc2626; }
+    .prank-reveal {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+      font-weight: 800;
+      font-size: 15px;
     }
   </style>
 </head>
 <body>
+  <div class="box">
+    <div class="icon">🚨</div>
+    <h1>تنبيه أمني خطير!</h1>
+    <p>تم رصد نشاط غير طبيعي على جهازك أثناء فتح الرابط... جاري فحص الملفات فوراً.</p>
 
-  <div class="glow-1"></div>
-  <div class="glow-2"></div>
-
-  <main class="container">
-    <div class="avatar-ring">
-      <div class="avatar-inner">H</div>
+    <div class="bar-wrap">
+      <div class="bar" id="bar"></div>
     </div>
+    <div id="status">0% — جاري التحميل...</div>
 
-    <div class="badge">✨ بوابة خاصة ومميزة</div>
-    <h1>حياك الله في موقعي</h1>
-    <p class="subtitle">
-      مساحتي الخاصة على الويب — تصميم عصري، مشاريع برمجية، وبوتات ديسكورد متطورة.
-    </p>
+    <button class="btn" id="cancelBtn" onclick="startScan()">ابدأ الفحص / إيقاف</button>
 
-    <div class="status-bar">
-      <span class="status-dot">متصل الآن</span>
-      <span id="clock">--:--:--</span>
+    <div class="prank-reveal" id="reveal">
+      😂 أكلتها يا وحش! مجرد مقلب بريء من خويك، جوالك سليم 100% ههههههههه
     </div>
-
-    <div class="links">
-      <button class="btn btn-primary" onclick="welcomeAlert()">
-        <span>👑 ترحيب ملكي خاص</span>
-        <span>←</span>
-      </button>
-
-      <a class="btn" href="https://github.com/2hamza20040-beep" target="_blank">
-        <span>💻 حسابي في GitHub</span>
-        <span>↗</span>
-      </a>
-
-      <button class="btn" onclick="copyLink()">
-        <span>🔗 نسخ رابط الموقع</span>
-        <span>📋</span>
-      </button>
-    </div>
-
-    <div id="toast"></div>
-
-    <div class="footer">
-      تم التصميم والبرمجة بكل فخامة • 2026
-    </div>
-  </main>
+  </div>
 
   <script>
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
-      });
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
+    const steps = [
+      "جاري فحص سجل الديسكورد...",
+      "تم العثور على 999+ رسالة غير مقروءة!",
+      "تحذير: مستوى الكسل مرتفع جداً ⚠️",
+      "جاري تجهيز رسالة المقلب..."
+    ];
 
-    function welcomeAlert() {
-      const toast = document.getElementById('toast');
-      toast.textContent = '✨ يا هلا والله! نورت الموقع بوجودك الفخم.';
-    }
+    let started = false;
+    function startScan() {
+      if (started) return;
+      started = true;
+      let progress = 0;
+      const bar = document.getElementById("bar");
+      const status = document.getElementById("status");
+      const reveal = document.getElementById("reveal");
+      const btn = document.getElementById("cancelBtn");
 
-    function copyLink() {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        document.getElementById('toast').textContent = '✅ تم نسخ رابط الموقع بنجاح!';
-      }).catch(() => {
-        document.getElementById('toast').textContent = '🔗 انسخ الرابط من شريط المتصفح بالأعلى.';
-      });
+      const timer = setInterval(() => {
+        progress += 10;
+        if (progress > 100) progress = 100;
+        bar.style.width = progress + "%";
+
+        const idx = Math.min(steps.length - 1, Math.floor(progress / 30));
+        status.textContent = `${progress}% — ${steps[idx]}`;
+
+        if (progress >= 100) {
+          clearInterval(timer);
+          status.textContent = "100% — اكتمل الفحص!";
+          btn.style.display = "none";
+          reveal.style.display = "block";
+        }
+      }, 350);
     }
   </script>
-
 </body>
 </html>
