@@ -1,1 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المشغل | CINEMA BOX</title>
+  <style>
+    :root {
+      --bg: #050508;
+      --surface: #0e0e15;
+      --surface-2: #161622;
+      --red: #e50914;
+      --red-soft: rgba(229, 9, 20, 0.16);
+      --border: rgba(229, 9, 20, 0.25);
+      --line: rgba(255, 255, 255, 0.08);
+      --text: #ffffff;
+      --muted: #9ca3af;
+      --max-w: 1100px;
+      --pad: 22px;
+      --ratio: 16 / 9;
+    }
 
+    body[data-device="mobile"] {
+      --max-w: 620px;
+      --pad: 14px;
+      --ratio: 16 / 10;
+    }
+
+    body[data-device="tablet"] {
+      --max-w: 920px;
+      --pad: 20px;
+      --ratio: 16 / 9;
+    }
+
+    body[data-device="desktop"] {
+      --max-w: 1360px;
+      --pad: 28px;
+      --ratio: 21 / 9;
+    }
+
+    body.wide-theater[data-device="desktop"] {
+      --max-w: 100%;
+      --pad: 18px;
+      --ratio: 16 / 9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at top center, rgba(229, 9, 20, 0.16), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: var(--pad);
+      transition: max-width 0.2s ease, padding 0.2s ease;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .left-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .brand span { color: var(--red); }
+
+    .device-tag {
+      background: var(--red-soft);
+      border: 1px solid var(--border);
+      color: #ff8a90;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .back-btn {
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .back-btn:hover {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .player-shell {
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .movie-title {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    body[data-device="desktop"] .movie-title {
+      font-size: 24px;
+    }
+
+    .movie-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pc-actions {
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    body[data-device="desktop"] .pc-actions {
+      display: flex;
+    }
+
+    .action-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0b0b11;
+      color: #fff;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .action-btn:hover, .action-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .screen {
+      width: 100%;
+      aspect-ratio: var(--ratio);
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      padding: 16px;
+      text-align: center;
+      transition: aspect-ratio 0.2s ease;
+    }
+
+    .screen video,
+    .screen iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+    }
+
+    .custom-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    input {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #08080d;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--red); }
+
+    .play-btn {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 11px;
+      background: var(--red);
+      color: #fff;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #fca5a5;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="left-top">
+        <div class="brand">CINEMA <span>BOX</span></div>
+        <span class="device-tag" id="deviceTag">جاري التحديد...</span>
+      </div>
+      <a class="back-btn" href="index.html">← رجوع للقائمة</a>
+    </div>
+
+    <div class="player-shell">
+      <div class="head-row">
+        <div>
+          <div class="movie-title" id="movieTitle">المشغل</div>
+          <div class="movie-meta" id="movieMeta"></div>
+        </div>
+
+        <div class="pc-actions">
+          <button type="button" class="action-btn" id="theaterBtn" onclick="toggleTheater()">توسيع الشاشة</button>
+          <button type="button" class="action-btn" onclick="goFullscreen()">ملء الشاشة</button>
+        </div>
+      </div>
+
+      <div class="screen" id="screen">
+        جاري تجهيز المشغل...
+      </div>
+
+      <div class="custom-bar">
+        <input type="url" id="customUrl" placeholder="أو الصق رابط فيديو مباشر / تضمين لتشغيله هنا..." />
+        <button type="button" class="play-btn" onclick="loadCustom()">تشغيل الرابط</button>
+      </div>
+
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const title = params.get("title") || "مشاهدة مباشرة";
+    const type = params.get("type") || "محتوى";
+    const meta = params.get("meta") || "";
+    const initialSrc = params.get("src") || "";
+    const passedDevice = params.get("device");
+
+    function detectDevice() {
+      if (passedDevice && ["mobile", "tablet", "desktop"].includes(passedDevice)) {
+        return passedDevice;
+      }
+      const saved = localStorage.getItem("cb_device_mode");
+      if (saved && saved !== "auto") return saved;
+
+      const w = window.innerWidth;
+      const ua = navigator.userAgent || "";
+      const isIPad = /iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (w < 640) return "mobile";
+      if (isIPad || (w >= 640 && w <= 1024)) return "tablet";
+      return "desktop";
+    }
+
+    const activeDevice = detectDevice();
+    document.body.setAttribute("data-device", activeDevice);
+
+    const labels = {
+      mobile: "واجهة الجوال",
+      tablet: "واجهة الآيباد",
+      desktop: "واجهة الكمبيوتر الموسّعة"
+    };
+    document.getElementById("deviceTag").textContent = labels[activeDevice];
+
+    document.getElementById("movieTitle").textContent = title;
+    document.getElementById("movieMeta").textContent = meta ? `${type} • ${meta}` : type;
+
+    function toggleTheater() {
+      document.body.classList.toggle("wide-theater");
+      const btn = document.getElementById("theaterBtn");
+      const active = document.body.classList.contains("wide-theater");
+      btn.classList.toggle("active", active);
+      btn.textContent = active ? "تصغير العرض" : "توسيع الشاشة";
+    }
+
+    function goFullscreen() {
+      const target = document.querySelector("video") || document.getElementById("screen");
+      if (target && target.requestFullscreen) {
+        target.requestFullscreen().catch(() => {});
+      }
+    }
+
+    function renderMedia(rawUrl) {
+      const screen = document.getElementById("screen");
+      const msg = document.getElementById("msg");
+      msg.textContent = "";
+
+      if (!rawUrl) {
+        screen.innerHTML = "اختر عملاً من الصفحة الرئيسية أو الصق رابطاً في الخانة بالأسفل.";
+        return;
+      }
+
+      let safeUrl = "";
+      try {
+        const parsed = new URL(rawUrl.trim());
+        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+          msg.textContent = "الرابط يجب أن يبدأ بـ https:// أو http://";
+          return;
+        }
+        safeUrl = parsed.href;
+      } catch {
+        msg.textContent = "صيغة الرابط غير صحيحة.";
+        return;
+      }
+
+      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(safeUrl)) {
+        screen.innerHTML = `<video src="${safeUrl}" controls autoplay playsinline></video>`;
+      } else {
+        screen.innerHTML = `<iframe src="${safeUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+        msg.textContent = "إذا لم يظهر الفيديو داخل الإطار، فقد يمنع المصدر التشغيل الخارجي.";
+      }
+    }
+
+    function loadCustom() {
+      renderMedia(document.getElementById("customUrl").value);
+    }
+
+    renderMedia(initialSrc);
+  </script>
+</body>
+</html>
