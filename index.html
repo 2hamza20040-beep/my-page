@@ -3,212 +3,501 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CINEMA BOX | تشغيل مباشر</title>
+  <title>CINEMA BOX | أفلام ومسلسلات</title>
   <style>
+    :root {
+      --bg: #050508;
+      --surface: #0e0e15;
+      --surface-2: #161622;
+      --red: #e50914;
+      --red-soft: rgba(229, 9, 20, 0.16);
+      --border: rgba(229, 9, 20, 0.25);
+      --line: rgba(255, 255, 255, 0.08);
+      --text: #ffffff;
+      --muted: #9ca3af;
+      --max-w: 1120px;
+      --cols: repeat(auto-fill, minmax(220px, 1fr));
+      --pad: 22px;
+    }
+
+    /* وضع الجوال تلقائياً أو يدوياً */
+    body[data-device="mobile"] {
+      --max-w: 620px;
+      --cols: repeat(2, minmax(0, 1fr));
+      --pad: 14px;
+    }
+
+    /* وضع الآيباد تلقائياً أو يدوياً */
+    body[data-device="tablet"] {
+      --max-w: 920px;
+      --cols: repeat(3, minmax(0, 1fr));
+      --pad: 20px;
+    }
+
+    /* وضع الكمبيوتر تلقائياً أو يدوياً */
+    body[data-device="desktop"] {
+      --max-w: 1320px;
+      --cols: repeat(4, minmax(0, 1fr));
+      --pad: 28px;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: Arial, Tahoma, sans-serif;
-      background: #060609;
-      color: #ffffff;
+      background:
+        radial-gradient(circle at top right, rgba(229, 9, 20, 0.14), transparent 36%),
+        var(--bg);
+      color: var(--text);
       min-height: 100vh;
-      padding: 20px;
     }
+
     .wrap {
-      max-width: 980px;
+      max-width: var(--max-w);
       margin: 0 auto;
+      padding: var(--pad);
+      transition: max-width 0.2s ease, padding 0.2s ease;
     }
+
     .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #2b1015;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
     }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .brand {
-      font-size: 22px;
-      font-weight: bold;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
     }
-    .brand span { color: #e50914; }
-    .tag {
-      background: #26090d;
-      color: #ff7b82;
-      padding: 4px 12px;
+
+    .brand span { color: var(--red); }
+
+    .device-pill {
+      background: var(--red-soft);
+      border: 1px solid var(--border);
+      color: #ff8a90;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: bold;
     }
-    .player-card {
-      background: #101017;
-      border: 1px solid #2c1217;
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 22px;
-    }
-    .now-title {
-      font-size: 16px;
-      font-weight: bold;
-      margin-bottom: 10px;
-      color: #ffffff;
-    }
-    .now-sub {
-      font-size: 12px;
-      color: #9ca3af;
-      margin-bottom: 12px;
-    }
-    .screen {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 12px;
-      overflow: hidden;
+
+    .mode-switch {
       display: flex;
+      gap: 6px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .mode-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /* شريط أدوات أوضح على الكمبيوتر والآيباد */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      color: #9ca3af;
-      text-align: center;
-      padding: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
     }
-    .screen video {
-      width: 100%;
-      height: 100%;
-      outline: none;
-    }
-    .status {
-      margin-top: 10px;
-      font-size: 13px;
-      color: #fca5a5;
-      min-height: 18px;
-    }
+
     .tabs {
       display: flex;
       gap: 8px;
-      margin-bottom: 14px;
       flex-wrap: wrap;
     }
+
     .tab {
-      padding: 9px 16px;
-      border-radius: 10px;
-      border: 1px solid #2c2c3b;
-      background: #12121a;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface);
       color: #fff;
       font-weight: bold;
       cursor: pointer;
       font-size: 13px;
     }
+
     .tab.active, .tab:hover {
-      background: #e50914;
-      border-color: #e50914;
+      background: var(--red);
+      border-color: var(--red);
     }
+
+    .controls-right {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    input, select {
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--red);
+    }
+
+    .pc-extra {
+      display: none;
+      gap: 8px;
+      align-items: center;
+    }
+
+    body[data-device="desktop"] .pc-extra {
+      display: flex;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 12px;
+      grid-template-columns: var(--cols);
+      gap: 16px;
     }
-    .item {
-      background: #12121a;
-      border: 1px solid #291116;
-      border-radius: 14px;
-      padding: 15px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+
+    body[data-device="desktop"] .grid {
+      gap: 20px;
     }
-    .item:hover {
-      transform: translateY(-3px);
-      border-color: #e50914;
+
+    .card {
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--red);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+
     .badge {
       display: inline-block;
       font-size: 11px;
-      background: #280a0e;
-      color: #ff8288;
-      padding: 3px 9px;
+      background: var(--red-soft);
+      border: 1px solid var(--border);
+      color: #ff8a90;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       font-weight: bold;
     }
-    .item-title {
-      font-size: 15px;
+
+    .title {
+      font-size: 16px;
       font-weight: bold;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+      line-height: 1.4;
     }
-    .item-meta {
+
+    body[data-device="desktop"] .title {
+      font-size: 18px;
+    }
+
+    .meta {
       font-size: 12px;
-      color: #9ca3af;
+      color: var(--muted);
+    }
+
+    .pc-details {
+      display: none;
+      font-size: 12px;
+      color: #cbd5e1;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+
+    body[data-device="desktop"] .pc-details {
+      display: block;
+    }
+
+    .watch-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--red);
+      color: #fff;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .watch-btn:hover {
+      opacity: 0.92;
+    }
+
+    .add-box {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .add-box h2 {
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .add-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .add-form input {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .btn-red {
+      padding: 10px 18px;
+      border-radius: 11px;
+      border: none;
+      background: var(--red);
+      color: #fff;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 560px) {
+      body:not([data-device]) .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
-      <div class="brand">CINEMA <span>BOX</span></div>
-      <div class="tag">تشغيل مباشر • بدون إعلانات</div>
-    </div>
-
-    <div class="player-card">
-      <div class="now-title" id="nowTitle">اختر فيلماً أو مسلسلاً ليشتغل دايركت</div>
-      <div class="now-sub" id="nowSub">اضغط على أي بطاقة بالأسفل وسيتم تشغيلها مباشرة هنا</div>
-      <div class="screen" id="screen">
-        اضغط على أي فيلم أو مسلسل بالأسفل للتشغيل الفوري
+      <div class="brand-group">
+        <div class="brand">CINEMA <span>BOX</span></div>
+        <span class="device-pill" id="deviceBadge">جاري التحديد...</span>
       </div>
-      <div class="status" id="status"></div>
+
+      <div class="mode-switch" title="تبديل وضع العرض يدوياً أو تلقائياً">
+        <button type="button" class="mode-btn" data-mode="auto" onclick="setDeviceMode('auto')">تلقائي</button>
+        <button type="button" class="mode-btn" data-mode="mobile" onclick="setDeviceMode('mobile')">جوال</button>
+        <button type="button" class="mode-btn" data-mode="tablet" onclick="setDeviceMode('tablet')">آيباد</button>
+        <button type="button" class="mode-btn" data-mode="desktop" onclick="setDeviceMode('desktop')">كمبيوتر</button>
+      </div>
     </div>
 
-    <div class="tabs">
-      <button type="button" class="tab active" onclick="setFilter('all', this)">الكل</button>
-      <button type="button" class="tab" onclick="setFilter('فيلم', this)">أفلام</button>
-      <button type="button" class="tab" onclick="setFilter('مسلسل', this)">مسلسلات</button>
+    <div class="toolbar">
+      <div class="tabs">
+        <button type="button" class="tab active" onclick="filterList('all', this)">الكل</button>
+        <button type="button" class="tab" onclick="filterList('فيلم', this)">أفلام</button>
+        <button type="button" class="tab" onclick="filterList('مسلسل', this)">مسلسلات</button>
+      </div>
+
+      <div class="controls-right">
+        <input type="text" id="searchInput" placeholder="ابحث عن فيلم أو مسلسل..." oninput="render()" />
+        <div class="pc-extra">
+          <select id="sortSelect" onchange="render()">
+            <option value="default">ترتيب: افتراضي</option>
+            <option value="title">ترتيب: أبجدي</option>
+            <option value="type">ترتيب: النوع</option>
+          </select>
+        </div>
+      </div>
     </div>
 
     <div class="grid" id="grid"></div>
+
+    <div class="add-box">
+      <h2>إضافة عمل إلى القائمة</h2>
+      <form class="add-form" id="addForm">
+        <input type="text" id="newTitle" placeholder="اسم الفيلم أو المسلسل" required />
+        <select id="newKind">
+          <option value="فيلم">فيلم</option>
+          <option value="مسلسل">مسلسل</option>
+        </select>
+        <input type="text" id="newMeta" placeholder="السنة أو الموسم (مثال: 2026)" />
+        <input type="url" id="newSrc" placeholder="رابط الفيديو المباشر أو التضمين" required />
+        <button type="submit" class="btn-red">+ إضافة</button>
+      </form>
+    </div>
   </div>
 
   <script>
-    const catalog = [
-      { id: 1, title: "فيلم 1", type: "فيلم", meta: "2026", file: "movie1.mp4" },
-      { id: 2, title: "فيلم 2", type: "فيلم", meta: "2026", file: "movie2.mp4" },
-      { id: 3, title: "مسلسل 1 - الحلقة 1", type: "مسلسل", meta: "الموسم 1", file: "series1.mp4" },
-      { id: 4, title: "مسلسل 2 - الحلقة 1", type: "مسلسل", meta: "الموسم 1", file: "series2.mp4" }
+    const defaultItems = [
+      {
+        title: "فيلم 1",
+        type: "فيلم",
+        meta: "2026",
+        src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+      },
+      {
+        title: "فيلم 2",
+        type: "فيلم",
+        meta: "2026",
+        src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+      },
+      {
+        title: "مسلسل 1 - الحلقة 1",
+        type: "مسلسل",
+        meta: "الموسم 1",
+        src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+      },
+      {
+        title: "مسلسل 2 - الحلقة 1",
+        type: "مسلسل",
+        meta: "الموسم 1",
+        src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+      }
     ];
 
-    let currentFilter = "all";
+    let items = JSON.parse(localStorage.getItem("cb_items_v2")) || defaultItems;
+    let currentType = "all";
+    let deviceMode = localStorage.getItem("cb_device_mode") || "auto";
 
-    function setFilter(type, btn) {
-      currentFilter = type;
-      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      renderGrid();
+    function detectAutoDevice() {
+      const w = window.innerWidth;
+      const ua = navigator.userAgent || "";
+      const isIPad = /iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isTabletSize = w >= 640 && w <= 1024;
+
+      if (w < 640) return "mobile";
+      if (isIPad || isTabletSize) return "tablet";
+      return "desktop";
     }
 
-    function playDirect(item) {
-      const screen = document.getElementById("screen");
-      const status = document.getElementById("status");
-      document.getElementById("nowTitle").textContent = item.title;
-      document.getElementById("nowSub").textContent = `${item.type} • ${item.meta}`;
-      status.textContent = "";
+    function applyDeviceLayout() {
+      const active = deviceMode === "auto" ? detectAutoDevice() : deviceMode;
+      document.body.setAttribute("data-device", active);
 
-      screen.innerHTML = `<video id="vidPlayer" src="${item.file}" controls autoplay playsinline></video>`;
+      const names = {
+        mobile: "وضع الجوال",
+        tablet: "وضع الآيباد",
+        desktop: "وضع الكمبيوتر"
+      };
+      document.getElementById("deviceBadge").textContent =
+        deviceMode === "auto" ? `${names[active]} (تلقائي)` : names[active];
 
-      const vid = document.getElementById("vidPlayer");
-      vid.addEventListener("error", () => {
-        status.textContent = `ملف (${item.file}) غير موجود بعد في المستودع. ارفع ملف ${item.file} داخل المستودع ليشتغل دايركت.`;
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === deviceMode);
       });
     }
 
-    function renderGrid() {
-      const grid = document.getElementById("grid");
-      const list = catalog.filter(x => currentFilter === "all" || x.type === currentFilter);
-
-      grid.innerHTML = list.map(item => `
-        <div class="item" onclick='playDirect(${JSON.stringify(item)})'>
-          <span class="badge">${item.type}</span>
-          <div class="item-title">${item.title}</div>
-          <div class="item-meta">${item.meta}</div>
-        </div>
-      `).join("");
+    function setDeviceMode(mode) {
+      deviceMode = mode;
+      localStorage.setItem("cb_device_mode", mode);
+      applyDeviceLayout();
     }
 
-    renderGrid();
+    function filterList(type, btn) {
+      currentType = type;
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      render();
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sortEl = document.getElementById("sortSelect");
+      const sortBy = sortEl ? sortEl.value : "default";
+      const grid = document.getElementById("grid");
+
+      let list = items.filter(x => {
+        const okType = currentType === "all" || x.type === currentType;
+        const okQuery = !q || x.title.toLowerCase().includes(q) || (x.meta || "").toLowerCase().includes(q);
+        return okType && okQuery;
+      });
+
+      if (sortBy === "title") {
+        list = [...list].sort((a, b) => a.title.localeCompare(b.title, "ar"));
+      } else if (sortBy === "type") {
+        list = [...list].sort((a, b) => a.type.localeCompare(b.type, "ar"));
+      }
+
+      if (!list.length) {
+        grid.innerHTML = `<p style="color:#9ca3af; grid-column:1/-1; text-align:center; padding:24px;">لا توجد نتائج مطابقة.</p>`;
+        return;
+      }
+
+      const activeDevice = document.body.getAttribute("data-device") || "desktop";
+
+      grid.innerHTML = list.map(item => {
+        const url = `watch.html?title=${encodeURIComponent(item.title)}&type=${encodeURIComponent(item.type)}&meta=${encodeURIComponent(item.meta || "")}&src=${encodeURIComponent(item.src)}&device=${encodeURIComponent(activeDevice)}`;
+        return `
+          <div class="card">
+            <div>
+              <span class="badge">${item.type}</span>
+              <div class="title">${item.title}</div>
+              <div class="meta">${item.meta || "عمل متاح"}</div>
+              <div class="pc-details">جاهز للتشغيل الفوري في نافذة المشغل الموسّعة</div>
+            </div>
+            <a class="watch-btn" href="${url}">▶ تشغيل الآن</a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("addForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("newTitle").value.trim();
+      const type = document.getElementById("newKind").value;
+      const meta = document.getElementById("newMeta").value.trim() || "2026";
+      const src = document.getElementById("newSrc").value.trim();
+      if (!title || !src) return;
+
+      items.unshift({ title, type, meta, src });
+      localStorage.setItem("cb_items_v2", JSON.stringify(items));
+      e.target.reset();
+      render();
+    });
+
+    window.addEventListener("resize", () => {
+      if (deviceMode === "auto") {
+        applyDeviceLayout();
+        render();
+      }
+    });
+
+    applyDeviceLayout();
+    render();
   </script>
 </body>
 </html>
