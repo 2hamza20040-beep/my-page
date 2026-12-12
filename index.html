@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HAMZA CINEMA | صالة العرض الخاصة</title>
+  <title>HAMZA CINEMA | سريع وبدون إعلانات</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #050507;
-      --surface: #0e0e13;
-      --surface-light: #16161e;
+      --surface: #0e0e14;
+      --surface-2: #161620;
       --red: #e50914;
-      --red-glow: rgba(229, 9, 20, 0.35);
       --red-dark: #99060d;
       --text: #ffffff;
       --muted: #9ca3af;
@@ -22,276 +21,171 @@
 
     body {
       font-family: 'Cairo', sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      overflow-x: hidden;
     }
 
-    /* ================= شاشة الدخول السينمائية ================= */
-    .gate-screen {
+    /* شاشة الدخول */
+    .gate {
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background:
-        radial-gradient(circle at top right, rgba(229, 9, 20, 0.22), transparent 45%),
-        radial-gradient(circle at bottom left, rgba(229, 9, 20, 0.14), transparent 45%),
-        #050507;
+      background: radial-gradient(circle at top, rgba(229, 9, 20, 0.22), #050507 65%);
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 20px;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
-    .gate-screen.hidden {
+    .gate.hide {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-    .gate-card {
+    .gate-box {
       width: 100%;
-      max-width: 420px;
-      background: rgba(14, 14, 19, 0.92);
-      backdrop-filter: blur(16px);
+      max-width: 390px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 36px 28px;
+      border-radius: 22px;
+      padding: 30px 24px;
       text-align: center;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(229, 9, 20, 0.12);
     }
 
-    .brand-logo {
-      font-size: 28px;
+    .logo {
+      font-size: 26px;
       font-weight: 900;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
-    .brand-logo span {
-      color: var(--red);
-      text-shadow: 0 0 18px var(--red-glow);
-    }
+    .logo span { color: var(--red); }
 
-    .gate-badge {
-      display: inline-block;
-      padding: 4px 14px;
-      border-radius: 999px;
-      background: rgba(229, 9, 20, 0.14);
-      border: 1px solid rgba(229, 9, 20, 0.35);
-      color: #ff6b72;
-      font-size: 12px;
-      font-weight: 700;
+    .gate-sub {
+      color: var(--muted);
+      font-size: 13px;
       margin-bottom: 18px;
     }
 
-    .gate-desc {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 22px;
-      line-height: 1.7;
-    }
-
-    .gate-input {
+    input, select, textarea {
       width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: #09090d;
       color: #fff;
       font-family: 'Cairo', sans-serif;
-      font-size: 15px;
-      margin-bottom: 14px;
+      font-size: 14px;
       outline: none;
-      text-align: center;
     }
 
-    .gate-input:focus {
+    input:focus, select:focus, textarea:focus {
       border-color: var(--red);
-      box-shadow: 0 0 14px rgba(229, 9, 20, 0.25);
     }
 
     .btn-red {
       width: 100%;
-      padding: 14px;
+      padding: 12px 18px;
       border: none;
-      border-radius: 14px;
+      border-radius: 12px;
       background: linear-gradient(135deg, var(--red), var(--red-dark));
       color: #fff;
       font-family: 'Cairo', sans-serif;
-      font-size: 16px;
-      font-weight: 900;
+      font-size: 15px;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(229, 9, 20, 0.3);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-red:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(229, 9, 20, 0.45);
-    }
-
-    /* ================= الهيدر والتنقل ================= */
+    /* الهيدر */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(5, 5, 7, 0.88);
-      backdrop-filter: blur(14px);
+      background: rgba(5, 5, 7, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 14px 24px;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .nav-right {
+    .right-side {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
     }
 
-    .user-pill {
+    .pill {
       background: rgba(229, 9, 20, 0.15);
       border: 1px solid rgba(229, 9, 20, 0.35);
-      color: #ff8086;
-      padding: 5px 14px;
+      color: #ff7b82;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
     }
 
-    .search-box {
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       flex: 1;
-      max-width: 340px;
-      position: relative;
+      justify-content: flex-end;
+      min-width: 240px;
     }
 
-    .search-box input {
-      width: 100%;
-      padding: 10px 16px;
+    .search-input {
+      max-width: 260px;
+      padding: 9px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: var(--surface);
+    }
+
+    .btn-add {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--red);
+      background: rgba(229, 9, 20, 0.16);
       color: #fff;
       font-family: 'Cairo', sans-serif;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .search-box input:focus {
-      border-color: var(--red);
-    }
-
-    /* ================= البانر الرئيسي ================= */
-    .hero {
-      position: relative;
-      margin: 20px auto;
-      max-width: 1200px;
-      border-radius: 26px;
-      overflow: hidden;
-      min-height: 360px;
-      display: flex;
-      align-items: flex-end;
-      padding: 36px;
-      border: 1px solid var(--border);
-      background:
-        linear-gradient(to top, #050507 12%, rgba(5, 5, 7, 0.45) 65%, rgba(229, 9, 20, 0.18)),
-        url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
-    }
-
-    .hero-content {
-      max-width: 580px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      background: var(--red);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 900;
-      padding: 4px 12px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-    }
-
-    .hero h1 {
-      font-size: 32px;
-      font-weight: 900;
-      margin-bottom: 10px;
-    }
-
-    .hero p {
-      color: #d1d5db;
-      font-size: 15px;
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn-sm {
-      padding: 11px 22px;
-      border-radius: 12px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      border: none;
-      transition: 0.2s;
+      white-space: nowrap;
     }
 
-    .btn-watch {
-      background: var(--red);
-      color: #fff;
-    }
+    .btn-add:hover { background: var(--red); }
 
-    .btn-watch:hover { background: #c40812; }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .btn-ghost:hover { border-color: var(--red); }
-
-    /* ================= التصنيفات وشبكة الأفلام ================= */
-    .main-wrap {
-      max-width: 1200px;
+    /* المحتوى */
+    .container {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 10px 20px 60px;
+      padding: 20px;
     }
 
     .tabs {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       overflow-x: auto;
-      padding-bottom: 12px;
-      margin-bottom: 22px;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
     }
 
     .tab {
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
-      background: var(--surface);
       border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--surface);
       color: var(--muted);
       font-family: 'Cairo', sans-serif;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: 0.2s;
     }
 
     .tab.active, .tab:hover {
@@ -302,84 +196,69 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 18px;
     }
 
-    .movie-card {
+    .card {
       background: var(--surface);
       border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
       cursor: pointer;
-      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .movie-card:hover {
-      transform: translateY(-6px);
+    .card:hover {
+      transform: translateY(-4px);
       border-color: var(--red);
-      box-shadow: 0 16px 35px rgba(229, 9, 20, 0.2);
     }
 
-    .poster-wrap {
+    .poster {
       position: relative;
-      height: 290px;
-      overflow: hidden;
-      background: #121218;
+      height: 265px;
+      background: var(--surface-2);
     }
 
-    .poster-wrap img {
+    .poster img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.4s ease;
+      display: block;
     }
 
-    .movie-card:hover .poster-wrap img {
-      transform: scale(1.06);
-    }
-
-    .rating-badge {
+    .rate {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 8px;
+      right: 8px;
       background: rgba(5, 5, 7, 0.85);
       border: 1px solid var(--red);
-      color: #fff;
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 800;
     }
 
-    .fav-btn {
+    .fav {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      width: 34px;
-      height: 34px;
+      top: 8px;
+      left: 8px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: none;
-      background: rgba(5, 5, 7, 0.8);
+      background: rgba(5, 5, 7, 0.82);
       color: #fff;
-      font-size: 16px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 14px;
     }
 
-    .fav-btn.saved {
-      background: var(--red);
-    }
+    .fav.active { background: var(--red); }
 
-    .movie-info {
-      padding: 14px;
-    }
+    .info { padding: 12px; }
 
-    .movie-title {
-      font-size: 16px;
+    .title {
+      font-size: 15px;
       font-weight: 800;
       margin-bottom: 4px;
       white-space: nowrap;
@@ -387,328 +266,317 @@
       text-overflow: ellipsis;
     }
 
-    .movie-meta {
+    .meta {
       font-size: 12px;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
     }
 
-    /* ================= نافذة تفاصيل الفيلم ================= */
+    /* النوافذ */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 900;
-      background: rgba(0, 0, 0, 0.86);
-      backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.85);
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 18px;
     }
 
-    .modal.open {
-      display: flex;
-    }
+    .modal.open { display: flex; }
 
     .modal-box {
       width: 100%;
-      max-width: 640px;
+      max-width: 600px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
     }
 
-    .modal-header {
-      padding: 18px 22px;
+    .modal-head {
+      padding: 14px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .close-modal {
-      background: rgba(229, 9, 20, 0.18);
-      color: #ff6b72;
+    .x-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      font-size: 18px;
+      background: rgba(229, 9, 20, 0.2);
+      color: #ff7b82;
       font-weight: 900;
       cursor: pointer;
     }
 
     .modal-body {
-      padding: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .video-frame {
+    iframe {
       width: 100%;
       aspect-ratio: 16/9;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 12px;
       background: #000;
-      margin-bottom: 16px;
     }
 
-    .modal-story {
+    .story {
       color: #d1d5db;
       font-size: 14px;
-      line-height: 1.8;
-    }
-
-    footer {
-      text-align: center;
-      padding: 24px;
-      color: var(--muted);
-      font-size: 13px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    @media (max-width: 600px) {
-      .hero { margin: 14px; padding: 24px; min-height: 290px; }
-      .hero h1 { font-size: 24px; }
+      line-height: 1.7;
     }
   </style>
 </head>
 <body>
 
-  <!-- شاشة الدخول السينمائية -->
-  <div class="gate-screen" id="gateScreen">
-    <form class="gate-card" id="gateForm">
-      <div class="gate-badge">VIP • بدون إعلانات</div>
-      <div class="brand-logo">HAMZA <span>CINEMA</span></div>
-      <p class="gate-desc">أهلاً بك في صالتك الخاصة للأفلام والمسلسلات. اكتب اسمك للدخول مباشرة.</p>
-      <input class="gate-input" id="viewerName" type="text" placeholder="اكتب اسمك هنا (مثال: حمزة)" required />
-      <button class="btn-red" type="submit">دخول صالة العرض 🎬</button>
+  <!-- شاشة الدخول -->
+  <div class="gate" id="gate">
+    <form class="gate-box" id="gateForm">
+      <div class="logo">HAMZA <span>CINEMA</span></div>
+      <p class="gate-sub">خفيف، سريع، وبدون إعلانات. اكتب اسمك للدخول.</p>
+      <input type="text" id="nameInput" placeholder="اكتب اسمك..." required style="margin-bottom:12px; text-align:center;" />
+      <button type="submit" class="btn-red">دخول 🎬</button>
     </form>
   </div>
 
   <!-- الهيدر -->
   <header>
-    <div class="nav-right">
-      <div class="brand-logo" style="font-size: 22px;">HAMZA <span>CINEMA</span></div>
-      <span class="user-pill" id="welcomeUser">👤 زائر VIP</span>
+    <div class="right-side">
+      <div class="logo" style="font-size:20px; margin:0;">HAMZA <span>CINEMA</span></div>
+      <span class="pill" id="userBadge">👤 VIP</span>
     </div>
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="ابحث عن فيلم أو مسلسل..." oninput="renderMovies()" />
+    <div class="top-actions">
+      <input type="text" class="search-input" id="searchInput" placeholder="بحث سريع..." oninput="render()" />
+      <button class="btn-add" onclick="openAddModal()">+ إضافة فيلم</button>
     </div>
   </header>
 
-  <!-- البانر الرئيسي -->
-  <section class="hero">
-    <div class="hero-content">
-      <span class="hero-tag">🔥 الأكثر مشاهدة هذا الأسبوع</span>
-      <h1>ليلة العرض الخاصة — بدون أي إعلانات</h1>
-      <p>تصفح أحدث الأفلام والمسلسلات المختارة بجودة عالية، احفظ قائمتك المفضلة، وشاهد العروض التشويقية مباشرة.</p>
-      <div class="hero-actions">
-        <button class="btn-sm btn-watch" onclick="openMovie(0)">▶ مشاهدة العرض الآن</button>
-        <button class="btn-sm btn-ghost" onclick="setCategory('fav', document.querySelector('[data-cat=fav]'))">❤️ قائمة مفضلتي</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- المحتوى الرئيسي -->
-  <main class="main-wrap">
+  <!-- المحتوى -->
+  <div class="container">
     <div class="tabs">
-      <button class="tab active" data-cat="all" onclick="setCategory('all', this)">الكل</button>
-      <button class="tab" data-cat="action" onclick="setCategory('action', this)">أكشن وإثارة</button>
-      <button class="tab" data-cat="scifi" onclick="setCategory('scifi', this)">خيال علمي</button>
-      <button class="tab" data-cat="series" onclick="setCategory('series', this)">مسلسلات</button>
-      <button class="tab" data-cat="fav" onclick="setCategory('fav', this)">❤️ مفضلتي</button>
+      <button class="tab active" onclick="setCat('all', this)">الكل</button>
+      <button class="tab" onclick="setCat('action', this)">أكشن</button>
+      <button class="tab" onclick="setCat('scifi', this)">خيال علمي</button>
+      <button class="tab" onclick="setCat('series', this)">مسلسلات</button>
+      <button class="tab" onclick="setCat('fav', this)">❤️ مفضلتي</button>
     </div>
 
-    <div class="grid" id="moviesGrid"></div>
-  </main>
+    <div class="grid" id="grid"></div>
+  </div>
 
-  <!-- نافذة تفاصيل الفيلم -->
-  <div class="modal" id="movieModal" onclick="if(event.target===this) closeModal()">
+  <!-- نافذة المشاهدة -->
+  <div class="modal" id="watchModal" onclick="if(event.target===this) closeWatch()">
     <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="modalTitle">عنوان الفيلم</h3>
-        <button class="close-modal" onclick="closeModal()">✕</button>
+      <div class="modal-head">
+        <h3 id="wTitle"></h3>
+        <button class="x-btn" onclick="closeWatch()">✕</button>
       </div>
       <div class="modal-body">
-        <iframe class="video-frame" id="modalTrailer" src="" allowfullscreen></iframe>
-        <p class="modal-story" id="modalStory"></p>
+        <iframe id="wFrame" src="" allowfullscreen></iframe>
+        <p class="story" id="wStory"></p>
       </div>
     </div>
   </div>
 
-  <footer>
-    HAMZA CINEMA • تجربة مشاهدة نظيفة 100% بدون إعلانات • 2026
-  </footer>
+  <!-- نافذة إضافة فيلم سريع -->
+  <div class="modal" id="addModal" onclick="if(event.target===this) closeAddModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>إضافة فيلم أو مسلسل جديد</h3>
+        <button class="x-btn" onclick="closeAddModal()">✕</button>
+      </div>
+      <form class="modal-body" id="addForm">
+        <input type="text" id="mTitle" placeholder="اسم الفيلم أو المسلسل" required />
+        <select id="mCat">
+          <option value="action">أكشن</option>
+          <option value="scifi">خيال علمي</option>
+          <option value="series">مسلسلات</option>
+        </select>
+        <input type="text" id="mYear" placeholder="السنة (مثال: 2026)" value="2026" />
+        <input type="text" id="mRate" placeholder="التقييم (مثال: 9.0)" value="9.0" />
+        <input type="url" id="mPoster" placeholder="رابط صورة البوستر (اختياري)" />
+        <input type="url" id="mTrailer" placeholder="رابط يوتيوب Embed (اختياري)" />
+        <textarea id="mStory" rows="2" placeholder="نبذة مختصرة..."></textarea>
+        <button type="submit" class="btn-red">حفظ في القائمة</button>
+      </form>
+    </div>
+  </div>
 
   <script>
-    const movies = [
+    const defaultMovies = [
       {
         id: 1,
-        title: "الظل الأحمر (Red Shadow)",
-        category: "action",
-        catLabel: "أكشن وإثارة",
+        title: "Red Shadow | الظل الأحمر",
+        cat: "action",
+        catName: "أكشن",
         year: "2026",
-        rating: "9.1",
-        poster: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=600&q=80",
+        rate: "9.1",
+        poster: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=500&q=75",
         trailer: "https://www.youtube.com/embed/EXeTwQWrcwY",
-        story: "عميل سري سابق يجد نفسه في مواجهة شبكة دولية غامضة في سباق مع الزمن لحماية المدينة قبل منتصف الليل."
+        story: "مطاردة سريعة ومشوقة في قلب المدينة."
       },
       {
         id: 2,
-        title: "ما وراء المجرة (Beyond Orbit)",
-        category: "scifi",
-        catLabel: "خيال علمي",
+        title: "Beyond Orbit | ما وراء المجرة",
+        cat: "scifi",
+        catName: "خيال علمي",
         year: "2026",
-        rating: "8.9",
-        poster: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=600&q=80",
+        rate: "8.9",
+        poster: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=500&q=75",
         trailer: "https://www.youtube.com/embed/zSWdZVtXT7E",
-        story: "طاقم استكشاف فضائي يلتقط إشارة مجهولة من كوكب بعيد، لتبدأ رحلة تغير مفهوم البشرية للزمن والفضاء."
+        story: "رحلة استكشاف فضائية نحو المجهول."
       },
       {
         id: 3,
-        title: "ملوك الليل (Night Kings)",
-        category: "series",
-        catLabel: "مسلسل درامي",
+        title: "Night Kings | ملوك الليل",
+        cat: "series",
+        catName: "مسلسلات",
         year: "2025",
-        rating: "9.4",
-        poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+        rate: "9.4",
+        poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=75",
         trailer: "https://www.youtube.com/embed/HhesaQXLuRY",
-        story: "صراع النفوذ والولاء بين عائلات كبرى تتحكم في عالم المال والسلطة خلف الأبواب المغلقة."
+        story: "صراع نفوذ وتشويق مستمر."
       },
       {
         id: 4,
-        title: "السرعة القصوى (Apex Drift)",
-        category: "action",
-        catLabel: "أكشن ومطاردات",
+        title: "Zero Code | الشفرة الصفرية",
+        cat: "scifi",
+        catName: "خيال علمي",
         year: "2026",
-        rating: "8.6",
-        poster: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80",
-        trailer: "https://www.youtube.com/embed/u5rWBgNSJt8",
-        story: "سائق محترف يدخل أخطر سباق ليلي في شوارع طوكيو لإنقاذ فريقه من الإفلاس."
-      },
-      {
-        id: 5,
-        title: "الشفرة الصفرية (Zero Code)",
-        category: "scifi",
-        catLabel: "خيال علمي وتشويق",
-        year: "2026",
-        rating: "9.0",
-        poster: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80",
+        rate: "9.0",
+        poster: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=500&q=75",
         trailer: "https://www.youtube.com/embed/vKQi3bBA1y8",
-        story: "مبرمج يكتشف خوارزمية قادرة على التنبؤ بالمستقبل، فيصبح هدفاً لأقوى أجهزة الاستخبارات."
-      },
-      {
-        id: 6,
-        title: "الحارس الأخير (The Last Guard)",
-        category: "series",
-        catLabel: "مسلسل أكشن",
-        year: "2025",
-        rating: "8.8",
-        poster: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80",
-        trailer: "https://www.youtube.com/embed/ndl1W4ltcmg",
-        story: "في عالم مليء بالأسرار، يتعهد محارب وحيد بحماية آخر مخطوطة تحمل سر السلام."
+        story: "خوارزمية غامضة تغير قواعد اللعبة."
       }
     ];
 
-    let currentCategory = "all";
-    let favorites = JSON.parse(localStorage.getItem("hamza_favs") || "[]");
+    let movies = JSON.parse(localStorage.getItem("hc_movies_v1")) || defaultMovies;
+    let favs = JSON.parse(localStorage.getItem("hc_favs_v1") || "[]");
+    let currentCat = "all";
 
-    // نظام الدخول السلس
-    const gateScreen = document.getElementById("gateScreen");
-    const gateForm = document.getElementById("gateForm");
-    const welcomeUser = document.getElementById("welcomeUser");
-
-    const savedName = localStorage.getItem("hamza_viewer");
+    // دخول سريع
+    const gate = document.getElementById("gate");
+    const savedName = localStorage.getItem("hc_user_v1");
     if (savedName) {
-      welcomeUser.textContent = `👤 ${savedName}`;
-      gateScreen.classList.add("hidden");
+      document.getElementById("userBadge").textContent = `👤 ${savedName}`;
+      gate.classList.add("hide");
     }
 
-    gateForm.addEventListener("submit", (e) => {
+    document.getElementById("gateForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("viewerName").value.trim();
-      if (!name) return;
-      localStorage.setItem("hamza_viewer", name);
-      welcomeUser.textContent = `👤 ${name}`;
-      gateScreen.classList.add("hidden");
+      const n = document.getElementById("nameInput").value.trim();
+      if (!n) return;
+      localStorage.setItem("hc_user_v1", n);
+      document.getElementById("userBadge").textContent = `👤 ${n}`;
+      gate.classList.add("hide");
     });
 
-    function setCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    function setCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      renderMovies();
+      render();
     }
 
     function toggleFav(e, id) {
       e.stopPropagation();
-      if (favorites.includes(id)) {
-        favorites = favorites.filter(f => f !== id);
-      } else {
-        favorites.push(id);
-      }
-      localStorage.setItem("hamza_favs", JSON.stringify(favorites));
-      renderMovies();
+      favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+      localStorage.setItem("hc_favs_v1", JSON.stringify(favs));
+      render();
     }
 
-    function renderMovies() {
+    function render() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const grid = document.getElementById("moviesGrid");
+      const grid = document.getElementById("grid");
 
-      const filtered = movies.filter(m => {
-        const matchCat =
-          currentCategory === "all" ? true :
-          currentCategory === "fav" ? favorites.includes(m.id) :
-          m.category === currentCategory;
-        const matchSearch = m.title.toLowerCase().includes(q) || m.catLabel.includes(q);
-        return matchCat && matchSearch;
+      const list = movies.filter(m => {
+        const okCat =
+          currentCat === "all" ? true :
+          currentCat === "fav" ? favs.includes(m.id) :
+          m.cat === currentCat;
+        const okSearch = m.title.toLowerCase().includes(q) || m.catName.includes(q);
+        return okCat && okSearch;
       });
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `<p style="color:#9ca3af; grid-column:1/-1; text-align:center; padding:30px;">لا توجد نتائج مطابقة حالياً.</p>`;
+      if (!list.length) {
+        grid.innerHTML = `<p style="color:#9ca3af; grid-column:1/-1; text-align:center; padding:24px;">ما فيه عناصر هنا حالياً.</p>`;
         return;
       }
 
-      grid.innerHTML = filtered.map((m, idx) => {
-        const realIndex = movies.findIndex(item => item.id === m.id);
-        const isFav = favorites.includes(m.id);
+      grid.innerHTML = list.map(m => {
+        const isFav = favs.includes(m.id);
         return `
-          <div class="movie-card" onclick="openMovie(${realIndex})">
-            <div class="poster-wrap">
+          <div class="card" onclick="openWatch(${m.id})">
+            <div class="poster">
               <img src="${m.poster}" alt="${m.title}" loading="lazy" />
-              <span class="rating-badge">⭐ ${m.rating}</span>
-              <button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav(event, ${m.id})" title="إضافة للمفضلة">
-                ${isFav ? '❤️' : '🤍'}
-              </button>
+              <span class="rate">⭐ ${m.rate}</span>
+              <button class="fav ${isFav ? 'active' : ''}" onclick="toggleFav(event, ${m.id})">${isFav ? '❤️' : '🤍'}</button>
             </div>
-            <div class="movie-info">
-              <div class="movie-title">${m.title}</div>
-              <div class="movie-meta">
-                <span>${m.catLabel}</span>
-                <span>${m.year}</span>
-              </div>
+            <div class="info">
+              <div class="title">${m.title}</div>
+              <div class="meta"><span>${m.catName}</span><span>${m.year}</span></div>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function openMovie(index) {
-      const m = movies[index];
-      document.getElementById("modalTitle").textContent = `${m.title} (${m.year})`;
-      document.getElementById("modalTrailer").src = m.trailer;
-      document.getElementById("modalStory").textContent = m.story;
-      document.getElementById("movieModal").classList.add("open");
+    function openWatch(id) {
+      const m = movies.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById("wTitle").textContent = `${m.title} (${m.year})`;
+      document.getElementById("wFrame").src = m.trailer || "";
+      document.getElementById("wStory").textContent = m.story || "بدون وصف.";
+      document.getElementById("watchModal").classList.add("open");
     }
 
-    function closeModal() {
-      document.getElementById("movieModal").classList.remove("open");
-      document.getElementById("modalTrailer").src = "";
+    function closeWatch() {
+      document.getElementById("watchModal").classList.remove("open");
+      document.getElementById("wFrame").src = "";
     }
 
-    renderMovies();
+    function openAddModal() {
+      document.getElementById("addModal").classList.add("open");
+    }
+
+    function closeAddModal() {
+      document.getElementById("addModal").classList.remove("open");
+    }
+
+    const catLabels = { action: "أكشن", scifi: "خيال علمي", series: "مسلسلات" };
+
+    document.getElementById("addForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cat = document.getElementById("mCat").value;
+      const newMovie = {
+        id: Date.now(),
+        title: document.getElementById("mTitle").value.trim(),
+        cat,
+        catName: catLabels[cat],
+        year: document.getElementById("mYear").value.trim() || "2026",
+        rate: document.getElementById("mRate").value.trim() || "8.5",
+        poster: document.getElementById("mPoster").value.trim() || "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=500&q=75",
+        trailer: document.getElementById("mTrailer").value.trim() || "https://www.youtube.com/embed/EXeTwQWrcwY",
+        story: document.getElementById("mStory").value.trim() || "عمل مميز مضاف حديثاً."
+      };
+      movies.unshift(newMovie);
+      localStorage.setItem("hc_movies_v1", JSON.stringify(movies));
+      e.target.reset();
+      closeAddModal();
+      render();
+    });
+
+    render();
   </script>
 </body>
 </html>
