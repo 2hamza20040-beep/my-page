@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المشغل | CINEMA BOX</title>
+  <title>✦ المشغل ✦ | CINEMA BOX</title>
   <style>
     :root {
-      --bg: #050508;
-      --surface: #0e0e15;
-      --surface-2: #161622;
+      --bg: #050507;
+      --surface: #0d0d13;
+      --surface-2: #151520;
       --red: #e50914;
       --red-soft: rgba(229, 9, 20, 0.16);
-      --border: rgba(229, 9, 20, 0.25);
-      --line: rgba(255, 255, 255, 0.08);
+      --border: rgba(229, 9, 20, 0.34);
+      --line: rgba(255, 255, 255, 0.09);
       --text: #ffffff;
-      --muted: #9ca3af;
+      --muted: #a1a1aa;
       --max-w: 1100px;
       --pad: 22px;
       --ratio: 16 / 9;
@@ -47,9 +47,9 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: Arial, Tahoma, sans-serif;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
       background:
-        radial-gradient(circle at top center, rgba(229, 9, 20, 0.16), transparent 42%),
+        radial-gradient(circle at top center, rgba(229, 9, 20, 0.2), transparent 42%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -70,7 +70,7 @@
       gap: 10px;
       padding-bottom: 14px;
       margin-bottom: 18px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--border);
     }
 
     .left-top {
@@ -85,12 +85,12 @@
       font-weight: 900;
     }
 
-    .brand span { color: var(--red); }
+    .brand .orn, .brand span { color: var(--red); }
 
     .device-tag {
       background: var(--red-soft);
       border: 1px solid var(--border);
-      color: #ff8a90;
+      color: #ff9499;
       padding: 4px 11px;
       border-radius: 999px;
       font-size: 12px;
@@ -114,11 +114,11 @@
     }
 
     .player-shell {
-      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+      background: linear-gradient(165deg, var(--surface-2) 0%, var(--surface) 75%);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
     }
 
     .head-row {
@@ -135,6 +135,8 @@
       font-weight: 900;
       margin-bottom: 4px;
     }
+
+    .movie-title span { color: var(--red); }
 
     body[data-device="desktop"] .movie-title { font-size: 24px; }
 
@@ -173,7 +175,7 @@
       background: #000;
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -201,7 +203,7 @@
   <div class="wrap">
     <div class="top">
       <div class="left-top">
-        <div class="brand">CINEMA <span>BOX</span></div>
+        <div class="brand"><span class="orn">✦</span>CINEMA <span>BOX</span></div>
         <span class="device-tag" id="deviceTag">جاري التحديد...</span>
       </div>
       <a class="back-btn" href="index.html">← رجوع للقائمة</a>
@@ -221,7 +223,7 @@
       </div>
 
       <div class="screen" id="screen">
-        جاري تجهيز المشغل...
+        ✦ جاري تجهيز المشغل ✦
       </div>
 
       <div class="msg" id="msg"></div>
@@ -255,12 +257,12 @@
     document.body.setAttribute("data-device", activeDevice);
 
     const labels = {
-      mobile: "واجهة الجوال",
-      tablet: "واجهة الآيباد",
-      desktop: "واجهة الكمبيوتر الموسّعة"
+      mobile: "✦ واجهة الجوال",
+      tablet: "✦ واجهة الآيباد",
+      desktop: "✦ واجهة الكمبيوتر الموسّعة"
     };
     document.getElementById("deviceTag").textContent = labels[activeDevice];
-    document.getElementById("movieTitle").textContent = title;
+    document.getElementById("movieTitle").innerHTML = `<span>✦</span> ${title}`;
     document.getElementById("movieMeta").textContent = meta ? `${type} • ${meta}` : type;
 
     function toggleTheater() {
@@ -292,7 +294,7 @@
       screen.innerHTML = `<video id="vid" src="${cleanFile}" controls autoplay playsinline></video>`;
       const vid = document.getElementById("vid");
       vid.addEventListener("error", () => {
-        msg.textContent = `ملف الفيديو (${cleanFile}) غير مرفوع بعد داخل المستودع. ارفع ملف ${cleanFile} بنفس الاسم بجانب index.html و watch.html ليشتغل لحاله.`;
+        msg.textContent = `ملف الفيديو (${cleanFile}) غير مرفوع بعد في المستودع. ارفع ملف ${cleanFile} بنفس الاسم بجانب index.html و watch.html ليشتغل مباشرة.`;
       });
     }
 
