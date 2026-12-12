@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HAMZA CINEMA | مشغل مباشر بدون إعلانات</title>
+  <title>CINEMA BOX | مشغل أفلام نظيف بدون إعلانات</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #050507;
       --surface: #0e0e14;
-      --surface-2: #161620;
+      --surface-2: #151520;
       --red: #e50914;
       --red-dark: #99060d;
       --text: #ffffff;
@@ -26,87 +26,14 @@
       min-height: 100vh;
     }
 
-    /* شاشة الدخول */
-    .gate {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: radial-gradient(circle at top, rgba(229, 9, 20, 0.24), #050507 65%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
-    }
-
-    .gate.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .gate-box {
-      width: 100%;
-      max-width: 390px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 30px 24px;
-      text-align: center;
-    }
-
-    .logo {
-      font-size: 26px;
-      font-weight: 900;
-      margin-bottom: 8px;
-    }
-
-    .logo span { color: var(--red); }
-
-    .gate-sub {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 18px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: #09090d;
-      color: #fff;
-      font-family: 'Cairo', sans-serif;
-      font-size: 14px;
-      outline: none;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--red);
-    }
-
-    .btn-red {
-      width: 100%;
-      padding: 12px 18px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--red), var(--red-dark));
-      color: #fff;
-      font-family: 'Cairo', sans-serif;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    /* الهيدر */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
       background: rgba(5, 5, 7, 0.92);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 12px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 14px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -114,481 +41,134 @@
       gap: 12px;
     }
 
-    .right-side {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .brand {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
     }
 
-    .pill {
-      background: rgba(229, 9, 20, 0.15);
+    .brand span { color: var(--red); }
+
+    .badge {
+      background: rgba(229, 9, 20, 0.16);
       border: 1px solid rgba(229, 9, 20, 0.35);
-      color: #ff7b82;
+      color: #ff8086;
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
     }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      justify-content: flex-end;
-      min-width: 240px;
-    }
-
-    .search-input {
-      max-width: 260px;
-      padding: 9px 14px;
-      border-radius: 999px;
-    }
-
-    .btn-add {
-      padding: 9px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--red);
-      background: rgba(229, 9, 20, 0.16);
-      color: #fff;
-      font-family: 'Cairo', sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-add:hover { background: var(--red); }
-
-    /* المحتوى */
     .container {
-      max-width: 1180px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 20px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 18px;
-    }
-
-    .tab {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: var(--surface);
-      color: var(--muted);
-      font-family: 'Cairo', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .tab.active, .tab:hover {
-      background: var(--red);
-      color: #fff;
-      border-color: var(--red);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 16px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--red);
-    }
-
-    .poster {
-      position: relative;
-      height: 265px;
-      background: var(--surface-2);
-    }
-
-    .poster img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .rate {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: rgba(5, 5, 7, 0.85);
-      border: 1px solid var(--red);
-      padding: 2px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .fav {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(5, 5, 7, 0.82);
-      color: #fff;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .fav.active { background: var(--red); }
-
-    .info { padding: 12px; }
-
-    .title {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .meta {
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    /* النوافذ */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 900;
-      background: rgba(0, 0, 0, 0.88);
-      justify-content: center;
-      align-items: center;
-      padding: 18px;
-    }
-
-    .modal.open { display: flex; }
-
-    .modal-box {
-      width: 100%;
-      max-width: 640px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-    }
-
-    .modal-head {
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .x-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: none;
-      background: rgba(229, 9, 20, 0.2);
-      color: #ff7b82;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .modal-body {
-      padding: 18px;
+      padding: 22px 18px 60px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 28px;
     }
 
-    video.player {
-      width: 100%;
-      max-height: 360px;
+    /* قسم المشغل عبر الرابط */
+    .player-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .url-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .url-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 12px 14px;
       border-radius: 12px;
-      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #08080c;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
       outline: none;
     }
 
-    .story {
-      color: #d1d5db;
+    .url-input:focus { border-color: var(--red); }
+
+    .btn-red {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
       font-size: 14px;
-      line-height: 1.7;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    .note-box {
-      font-size: 12px;
+    .btn-red:hover { opacity: 0.94; }
+
+    .stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+
+    .stage video,
+    .stage iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .empty-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
       color: #fca5a5;
-      background: rgba(229, 9, 20, 0.12);
-      border: 1px solid rgba(229, 9, 20, 0.28);
-      padding: 10px 12px;
-      border-radius: 10px;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- شاشة الدخول -->
-  <div class="gate" id="gate">
-    <form class="gate-box" id="gateForm">
-      <div class="logo">HAMZA <span>CINEMA</span></div>
-      <p class="gate-sub">مشغل مباشر داخل الموقع بدون إعلانات. اكتب اسمك للدخول.</p>
-      <input type="text" id="nameInput" placeholder="اكتب اسمك..." required style="margin-bottom:12px; text-align:center;" />
-      <button type="submit" class="btn-red">دخول 🎬</button>
-    </form>
-  </div>
-
-  <!-- الهيدر -->
-  <header>
-    <div class="right-side">
-      <div class="logo" style="font-size:20px; margin:0;">HAMZA <span>CINEMA</span></div>
-      <span class="pill" id="userBadge">👤 VIP</span>
-    </div>
-    <div class="top-actions">
-      <input type="text" class="search-input" id="searchInput" placeholder="بحث سريع..." oninput="render()" />
-      <button class="btn-add" onclick="openAddModal()">+ إضافة عمل</button>
-    </div>
-  </header>
-
-  <!-- المحتوى -->
-  <div class="container">
-    <div class="tabs">
-      <button class="tab active" onclick="setCat('all', this)">الكل</button>
-      <button class="tab" onclick="setCat('action', this)">أكشن</button>
-      <button class="tab" onclick="setCat('scifi', this)">خيال علمي</button>
-      <button class="tab" onclick="setCat('series', this)">مسلسلات</button>
-      <button class="tab" onclick="setCat('fav', this)">❤️ مفضلتي</button>
-    </div>
-
-    <div class="grid" id="grid"></div>
-  </div>
-
-  <!-- نافذة المشاهدة المباشرة داخل الصفحة -->
-  <div class="modal" id="watchModal" onclick="if(event.target===this) closeWatch()">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="wTitle"></h3>
-        <button class="x-btn" onclick="closeWatch()">✕</button>
-      </div>
-      <div class="modal-body">
-        <video class="player" id="wVideo" controls playsinline preload="metadata"></video>
-        <p class="story" id="wStory"></p>
-        <div class="note-box" id="wNote" style="display:none;"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- نافذة إضافة عمل -->
-  <div class="modal" id="addModal" onclick="if(event.target===this) closeAddModal()">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>إضافة عمل جديد</h3>
-        <button class="x-btn" onclick="closeAddModal()">✕</button>
-      </div>
-      <form class="modal-body" id="addForm">
-        <input type="text" id="mTitle" placeholder="اسم الفيلم أو المقطع" required />
-        <select id="mCat">
-          <option value="action">أكشن</option>
-          <option value="scifi">خيال علمي</option>
-          <option value="series">مسلسلات</option>
-        </select>
-        <input type="text" id="mYear" placeholder="السنة (مثال: 2026)" value="2026" />
-        <input type="text" id="mRate" placeholder="التقييم (مثال: 9.0)" value="9.0" />
-        <input type="text" id="mVideo" placeholder="اسم ملف الفيديو في المستودع (مثال: film1.mp4)" />
-        <input type="text" id="mPoster" placeholder="اسم ملف الصورة في المستودع (مثال: poster1.jpg)" />
-        <textarea id="mStory" rows="2" placeholder="نبذة مختصرة..."></textarea>
-        <button type="submit" class="btn-red">حفظ في القائمة</button>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    const defaultMovies = [
-      {
-        id: 1,
-        title: "الظل الأحمر",
-        cat: "action",
-        catName: "أكشن",
-        year: "2026",
-        rate: "9.1",
-        poster: "poster1.jpg",
-        video: "movie1.mp4",
-        story: "يعمل عبر مشغل <video> المدمج مباشرة داخل الموقع بدون إعلانات. ارفع ملف movie1.mp4 و poster1.jpg داخل المستودع ليظهر الفيديو هنا."
-      },
-      {
-        id: 2,
-        title: "ما وراء المجرة",
-        cat: "scifi",
-        catName: "خيال علمي",
-        year: "2026",
-        rate: "8.9",
-        poster: "poster2.jpg",
-        video: "movie2.mp4",
-        story: "مشغل فيديو مدمج داخل النافذة بدون مغادرة الموقع."
-      },
-      {
-        id: 3,
-        title: "ملوك الليل",
-        cat: "series",
-        catName: "مسلسلات",
-        year: "2025",
-        rate: "9.4",
-        poster: "poster3.jpg",
-        video: "movie3.mp4",
-        story: "عرض مباشر داخل الصفحة بواجهة سوداء وحمراء."
-      }
-    ];
-
-    let movies = JSON.parse(localStorage.getItem("hc_local_v2")) || defaultMovies;
-    let favs = JSON.parse(localStorage.getItem("hc_favs_v2") || "[]");
-    let currentCat = "all";
-
-    const gate = document.getElementById("gate");
-    const savedName = localStorage.getItem("hc_user_v2");
-    if (savedName) {
-      document.getElementById("userBadge").textContent = `👤 ${savedName}`;
-      gate.classList.add("hide");
+      min-height: 20px;
     }
 
-    document.getElementById("gateForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const n = document.getElementById("nameInput").value.trim();
-      if (!n) return;
-      localStorage.setItem("hc_user_v2", n);
-      document.getElementById("userBadge").textContent = `👤 ${n}`;
-      gate.classList.add("hide");
-    });
-
-    function setCat(cat, btn) {
-      currentCat = cat;
-      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      render();
-    }
-
-    function toggleFav(e, id) {
-      e.stopPropagation();
-      favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
-      localStorage.setItem("hc_favs_v2", JSON.stringify(favs));
-      render();
-    }
-
-    function render() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const grid = document.getElementById("grid");
-
-      const list = movies.filter(m => {
-        const okCat =
-          currentCat === "all" ? true :
-          currentCat === "fav" ? favs.includes(m.id) :
-          m.cat === currentCat;
-        const okSearch = m.title.toLowerCase().includes(q) || m.catName.includes(q);
-        return okCat && okSearch;
-      });
-
-      if (!list.length) {
-        grid.innerHTML = `<p style="color:#9ca3af; grid-column:1/-1; text-align:center; padding:24px;">لا توجد عناصر هنا حالياً.</p>`;
-        return;
-      }
-
-      grid.innerHTML = list.map(m => {
-        const isFav = favs.includes(m.id);
-        return `
-          <div class="card" onclick="openWatch(${m.id})">
-            <div class="poster">
-              <img src="${m.poster}" alt="${m.title}" loading="lazy" onerror="this.style.display='none'" />
-              <span class="rate">⭐ ${m.rate}</span>
-              <button class="fav ${isFav ? 'active' : ''}" onclick="toggleFav(event, ${m.id})">${isFav ? '❤️' : '🤍'}</button>
-            </div>
-            <div class="info">
-              <div class="title">${m.title}</div>
-              <div class="meta"><span>${m.catName}</span><span>${m.year}</span></div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openWatch(id) {
-      const m = movies.find(x => x.id === id);
-      if (!m) return;
-      const vid = document.getElementById("wVideo");
-      const note = document.getElementById("wNote");
-
-      document.getElementById("wTitle").textContent = `${m.title} (${m.year})`;
-      document.getElementById("wStory").textContent = m.story || "بدون وصف.";
-      note.style.display = "none";
-
-      vid.src = m.video || "";
-      vid.load();
-      vid.onerror = () => {
-        note.style.display = "block";
-        note.textContent = `ملف الفيديو (${m.video || "غير محدد"}) غير مرفوع بعد في المستودع أو بصيغة غير مدعومة في المتصفح. ارفع ملف MP4 بنفس الاسم داخل المستودع ليشتغل مباشرة.`;
-      };
-
-      document.getElementById("watchModal").classList.add("open");
-    }
-
-    function closeWatch() {
-      const vid = document.getElementById("wVideo");
-      vid.pause();
-      vid.removeAttribute("src");
-      vid.load();
-      document.getElementById("watchModal").classList.remove("open");
-    }
-
-    function openAddModal() {
-      document.getElementById("addModal").classList.add("open");
-    }
-
-    function closeAddModal() {
-      document.getElementById("addModal").classList.remove("open");
-    }
-
-    const catLabels = { action: "أكشن", scifi: "خيال علمي", series: "مسلسلات" };
-
-    document.getElementById("addForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const cat = document.getElementById("mCat").value;
-      const newMovie = {
-        id: Date.now(),
-        title: document.getElementById("mTitle").value.trim(),
-        cat,
-        catName: catLabels[cat],
-        year: document.getElementById("mYear").value.trim() || "2026",
-        rate: document.getElementById("mRate").value.trim() || "9.0",
-        poster: document.getElementById("mPoster").value.trim() || "poster1.jpg",
-        video: document.getElementById("mVideo").value.trim() || "movie1.mp4",
-        story: document.getElementById("mStory").value.trim() || "عمل مضاف في القائمة."
-      };
-      movies.unshift(newMovie);
-      localStorage.setItem("hc_local_v2", JSON.stringify(movies));
-      e.target.reset();
-      closeAddModal();
-      render();
-    });
-
-    render();
-  </script>
-</body>
-</html>
+    /* قسم المواقع والم
