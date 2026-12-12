@@ -3,406 +3,226 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CINEMA BOX | مشغل أفلام نظيف بدون إعلانات</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <title>CINEMA BOX</title>
   <style>
-    :root {
-      --bg: #050507;
-      --surface: #0e0e14;
-      --surface-2: #151520;
-      --red: #e50914;
-      --red-dark: #99060d;
-      --text: #ffffff;
-      --muted: #9ca3af;
-      --border: rgba(229, 9, 20, 0.28);
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: 'Cairo', sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: Arial, Tahoma, sans-serif;
+      background: #07070a;
+      color: #ffffff;
       min-height: 100vh;
+      padding: 20px;
     }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(5, 5, 7, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      padding: 14px 20px;
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .top {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #261014;
     }
-
     .brand {
       font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
+      font-weight: bold;
+      color: #ffffff;
     }
-
-    .brand span { color: var(--red); }
-
-    .badge {
-      background: rgba(229, 9, 20, 0.16);
-      border: 1px solid rgba(229, 9, 20, 0.35);
-      color: #ff8086;
-      padding: 4px 12px;
+    .brand span { color: #e50914; }
+    .tag {
+      background: #24090c;
+      color: #ff7b82;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 700;
     }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 22px 18px 60px;
+    .box {
+      background: #111118;
+      border: 1px solid #2a1116;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+    .row {
       display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    /* قسم المشغل عبر الرابط */
-    .player-section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
       gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      font-size: 19px;
-      font-weight: 900;
-    }
-
-    .section-sub {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .url-bar {
-      display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-
-    .url-input {
+    input {
       flex: 1;
-      min-width: 240px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #08080c;
+      min-width: 220px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #2e2e3a;
+      background: #09090e;
       color: #fff;
-      font-family: 'Cairo', sans-serif;
       font-size: 14px;
-      outline: none;
     }
-
-    .url-input:focus { border-color: var(--red); }
-
-    .btn-red {
-      padding: 12px 22px;
+    button {
+      padding: 11px 18px;
       border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      border-radius: 10px;
+      background: #e50914;
       color: #fff;
-      font-family: 'Cairo', sans-serif;
-      font-size: 14px;
-      font-weight: 800;
+      font-weight: bold;
       cursor: pointer;
-      white-space: nowrap;
+      font-size: 14px;
     }
-
-    .btn-red:hover { opacity: 0.94; }
-
-    .stage {
+    .player-area {
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #000;
-      border-radius: 16px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9ca3af;
+      text-align: center;
+      padding: 16px;
     }
-
-    .stage video,
-    .stage iframe {
+    .player-area video,
+    .player-area iframe {
       width: 100%;
       height: 100%;
       border: none;
-      display: block;
     }
-
-    .empty-stage {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 20px;
-      color: var(--muted);
-      gap: 8px;
-    }
-
-    .status-msg {
+    .msg {
       margin-top: 10px;
       font-size: 13px;
       color: #fca5a5;
-      min-height: 20px;
     }
-
-    /* قسم المواقع والمصادر تحت المشغل */
-    .sources-section {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 22px;
-      padding: 20px;
-    }
-
-    .sources-grid {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .source-card {
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 12px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .source-card:hover {
-      border-color: var(--red);
-      transform: translateY(-3px);
-    }
-
-    .source-name {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .source-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .source-link {
-      display: inline-block;
-      text-align: center;
-      text-decoration: none;
-      padding: 9px 14px;
-      border-radius: 10px;
-      background: rgba(229, 9, 20, 0.16);
-      border: 1px solid rgba(229, 9, 20, 0.4);
-      color: #ff8a90;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .source-link:hover {
-      background: var(--red);
-      color: #fff;
-    }
-
-    /* قسم التعليمات */
-    .guide-section {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 22px;
-      padding: 20px;
-    }
-
-    .steps {
       margin-top: 12px;
-      padding-right: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      color: #d1d5db;
-      font-size: 14px;
-      line-height: 1.75;
     }
-
-    .steps strong { color: #ff7b82; }
+    .card {
+      background: #171722;
+      border: 1px solid #2b2b3b;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .card-title {
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+    .card-desc {
+      font-size: 12px;
+      color: #a1a1aa;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .card a {
+      display: inline-block;
+      color: #ff7b82;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    ol {
+      padding-right: 20px;
+      line-height: 1.8;
+      font-size: 14px;
+      color: #d4d4d8;
+    }
   </style>
 </head>
 <body>
-
-  <header>
-    <div style="display:flex; align-items:center; gap:10px;">
+  <div class="wrap">
+    <div class="top">
       <div class="brand">CINEMA <span>BOX</span></div>
-      <span class="badge">بدون إعلانات</span>
+      <div class="tag">بدون إعلانات</div>
     </div>
-    <span class="section-sub">تشغيل مباشر عبر الرابط</span>
-  </header>
 
-  <main class="container">
-    <!-- 1. المشغل بالرابط -->
-    <section class="player-section">
-      <div class="section-head">
-        <div>
-          <h1 class="section-title">مشغل الفيديو المباشر</h1>
-          <p class="section-sub">الصق رابط فيديو مباشر أو رابط تضمين ثم اضغط تشغيل</p>
+    <div class="box">
+      <h2>تشغيل عبر رابط</h2>
+      <div class="row">
+        <input id="urlInput" type="url" placeholder="الصق رابط فيديو مباشر (مثال: https://.../video.mp4)" />
+        <button type="button" onclick="runVideo()">تشغيل</button>
+      </div>
+      <div class="player-area" id="playerArea">
+        الصق رابط فيديو ثم اضغط تشغيل
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <div class="box">
+      <h2>مواقع ومصادر للحصول على مقاطع وأفلام</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">Internet Archive</div>
+          <div class="card-desc">أرشيف يضم أفلاماً ومقاطع عامة وملفات فيديو متنوعة.</div>
+          <a href="https://archive.org/details/movies" target="_blank" rel="noopener noreferrer">زيارة الموقع ↗</a>
+        </div>
+        <div class="card">
+          <div class="card-title">Wikimedia Commons</div>
+          <div class="card-desc">مكتبة وسائط مفتوحة تضم مقاطع فيديو قصيرة وأعمالاً عامة.</div>
+          <a href="https://commons.wikimedia.org/wiki/Category:Videos" target="_blank" rel="noopener noreferrer">زيارة الموقع ↗</a>
+        </div>
+        <div class="card">
+          <div class="card-title">Pexels Videos</div>
+          <div class="card-desc">مقاطع فيديو عالية الجودة وسريعة التحميل بدون إعلانات.</div>
+          <a href="https://www.pexels.com/videos/" target="_blank" rel="noopener noreferrer">زيارة الموقع ↗</a>
+        </div>
+        <div class="card">
+          <div class="card-title">Pixabay Videos</div>
+          <div class="card-desc">مقاطع مباشرة وخفيفة لتجربة المشغل بسهولة.</div>
+          <a href="https://pixabay.com/videos/" target="_blank" rel="noopener noreferrer">زيارة الموقع ↗</a>
         </div>
       </div>
+    </div>
 
-      <div class="url-bar">
-        <input
-          type="url"
-          class="url-input"
-          id="mediaUrl"
-          placeholder="الصق رابط الفيديو هنا (مثال: https://.../movie.mp4)"
-        />
-        <button type="button" class="btn-red" onclick="playFromUrl()">▶ تشغيل الآن</button>
-      </div>
-
-      <div class="stage" id="stage">
-        <div class="empty-stage" id="emptyStage">
-          <div style="font-size:38px;">🎬</div>
-          <div style="font-weight:800; color:#fff;">المشغل جاهز</div>
-          <div>اختر مصدراً من الأسفل أو الصق رابط فيديو مباشر لتشغيله هنا</div>
-        </div>
-      </div>
-
-      <div class="status-msg" id="statusMsg"></div>
-    </section>
-
-    <!-- 2. مواقع ومصادر تحت المشغل لأخذ أفلام ومقاطع -->
-    <section class="sources-section">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">مواقع ومصادر للحصول على أفلام ومقاطع</h2>
-          <p class="section-sub">افتح أي موقع من المصادر التالية، انسخ رابط الفيديو المباشر، ثم الصقه في المشغل بالأعلى</p>
-        </div>
-      </div>
-
-      <div class="sources-grid">
-        <div class="source-card">
-          <div>
-            <div class="source-name">Internet Archive (أرشيف الإنترنت)</div>
-            <p class="source-desc">مكتبة ضخمة تضم أفلاماً كلاسيكية وعامة وملفات فيديو قابلة للتحميل والتشغيل المباشر.</p>
-          </div>
-          <a class="source-link" href="https://archive.org/details/movies" target="_blank" rel="noopener noreferrer">فتح الموقع ↗</a>
-        </div>
-
-        <div class="source-card">
-          <div>
-            <div class="source-name">Wikimedia Commons</div>
-            <p class="source-desc">مستودع وسائط مفتوح يحتوي على مقاطع وأفلام قصيرة بصيغ قياسية نظيفة.</p>
-          </div>
-          <a class="source-link" href="https://commons.wikimedia.org/wiki/Category:Videos" target="_blank" rel="noopener noreferrer">فتح الموقع ↗</a>
-        </div>
-
-        <div class="source-card">
-          <div>
-            <div class="source-name">Pexels Videos</div>
-            <p class="source-desc">مقاطع فيديو عالية الجودة وسريعة التحميل بدون إعلانات لتجربة المشغل بسرعة.</p>
-          </div>
-          <a class="source-link" href="https://www.pexels.com/videos/" target="_blank" rel="noopener noreferrer">فتح الموقع ↗</a>
-        </div>
-
-        <div class="source-card">
-          <div>
-            <div class="source-name">Pixabay Videos</div>
-            <p class="source-desc">مكتبة مقاطع متنوعة خفيفة ومباشرة مناسبة للاختبار والعرض الفوري.</p>
-          </div>
-          <a class="source-link" href="https://pixabay.com/videos/" target="_blank" rel="noopener noreferrer">فتح الموقع ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. التعليمات -->
-    <section class="guide-section">
-      <h2 class="section-title">تعليمات الاستخدام وإضافة المواقع</h2>
-      <ol class="steps">
-        <li><strong>تشغيل فيديو بالرابط:</strong> انسخ رابط فيديو مباشر (يفضل ينتهي بـ <code>.mp4</code> أو <code>.webm</code>) وضعه في خانة الرابط بالأعلى، ثم اضغط <strong>تشغيل الآن</strong>.</li>
-        <li><strong>تجنب الإعلانات:</strong> لا تستخدم روابط الصفحات المليئة بالنوافذ المنبثقة؛ اعتمد على الروابط المباشرة للملف أو المصادر النظيفة الموضحة بالأسفل.</li>
-        <li><strong>إضافة موقع جديد تحت المشغل:</strong> افتح ملف <code>index.html</code> في مستودعك على GitHub، وابحث عن <code>&lt;div class="sources-grid"&gt;</code>، ثم انسخ بطاقة <code>&lt;div class="source-card"&gt;</code> وغيّر الاسم والوصف والرابط (<code>href</code>) واضغط <strong>Commit changes</strong>.</li>
+    <div class="box">
+      <h2>التعليمات</h2>
+      <ol>
+        <li>اختر مصدراً من القائمة بالأعلى أو احصل على رابط فيديو مباشر (مثل <code>.mp4</code>).</li>
+        <li>الصق الرابط في خانة التشغيل واضغط <strong>تشغيل</strong>.</li>
+        <li>لإضافة موقع جديد تحت المشغل، عدّل كروت <code>class="card"</code> داخل ملف <code>index.html</code> ثم اضغط <strong>Commit changes</strong>.</li>
       </ol>
-    </section>
-  </main>
+    </div>
+  </div>
 
   <script>
-    function playFromUrl(customUrl) {
-      const input = document.getElementById("mediaUrl");
-      const stage = document.getElementById("stage");
-      const status = document.getElementById("statusMsg");
-      const url = (customUrl || input.value).trim();
+    function runVideo() {
+      const input = document.getElementById("urlInput");
+      const area = document.getElementById("playerArea");
+      const msg = document.getElementById("msg");
+      const raw = input.value.trim();
+      msg.textContent = "";
 
-      if (customUrl) {
-        input.value = customUrl;
-      }
-
-      status.textContent = "";
-
-      if (!url) {
-        status.textContent = "الرجاء لصق رابط فيديو صالح أولاً.";
+      if (!raw) {
+        msg.textContent = "اكتب أو الصق رابطاً أولاً.";
         return;
       }
 
-      let safeUrl;
+      let validUrl;
       try {
-        const parsed = new URL(url);
-        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
-          status.textContent = "يُسمح فقط بروابط http أو https.";
+        const u = new URL(raw);
+        if (u.protocol !== "https:" && u.protocol !== "http:") {
+          msg.textContent = "الرابط يجب أن يبدأ بـ https:// أو http://";
           return;
         }
-        safeUrl = parsed.href;
+        validUrl = u.href;
       } catch {
-        status.textContent = "صيغة الرابط غير صحيحة. تأكد من كتابة الرابط كاملاً مع https://";
+        msg.textContent = "الرابط غير صحيح.";
         return;
       }
 
-      stage.innerHTML = "";
-
-      const isDirectVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(safeUrl);
-
-      if (isDirectVideo) {
-        const video = document.createElement("video");
-        video.src = safeUrl;
-        video.controls = true;
-        video.autoplay = true;
-        video.playsInline = true;
-        video.addEventListener("error", () => {
-          status.textContent = "تعذر تشغيل هذا الرابط مباشرة (قد يمنع المصدر التشغيل الخارجي أو الرابط غير متاح).";
-        });
-        stage.appendChild(video);
+      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(validUrl)) {
+        area.innerHTML = `<video src="${validUrl}" controls autoplay playsinline></video>`;
       } else {
-        const iframe = document.createElement("iframe");
-        iframe.src = safeUrl;
-        iframe.allow = "autoplay; fullscreen; picture-in-picture";
-        iframe.allowFullscreen = true;
-        stage.appendChild(iframe);
-        status.textContent = "تم تحميل الرابط في إطار العرض. إذا لم يظهر الفيديو، جرّب رابط ملف مباشر ينتهي بـ .mp4";
+        area.innerHTML = `<iframe src="${validUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+        msg.textContent = "تم فتح الرابط في الإطار. إذا لم يشتغل، استخدم رابط ملف مباشر ينتهي بـ .mp4";
       }
     }
   </script>
