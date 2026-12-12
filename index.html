@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CINEMA BOX | مشغل مباشر بدون إعلانات</title>
+  <title>CINEMA BOX | تشغيل مباشر</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -38,71 +38,25 @@
       font-size: 12px;
       font-weight: bold;
     }
-    .box {
+    .player-card {
       background: #101017;
       border: 1px solid #2c1217;
       border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 20px;
+      padding: 16px;
+      margin-bottom: 22px;
     }
-    h2 {
-      font-size: 17px;
+    .now-title {
+      font-size: 16px;
+      font-weight: bold;
       margin-bottom: 10px;
+      color: #ffffff;
     }
-    .sub {
-      font-size: 13px;
+    .now-sub {
+      font-size: 12px;
       color: #9ca3af;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    select, input[type="text"] {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #2d2d3b;
-      background: #08080d;
-      color: #fff;
-      font-size: 14px;
-    }
-    .file-btn {
-      display: inline-block;
-      padding: 11px 18px;
-      border-radius: 10px;
-      background: #e50914;
-      color: #fff;
-      font-weight: bold;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    input[type="file"] {
-      display: none;
-    }
-    .btn-dark {
-      padding: 10px 15px;
-      border-radius: 10px;
-      border: 1px solid #353546;
-      background: #171722;
-      color: #fff;
-      font-weight: bold;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .btn-dark.active, .btn-dark:hover {
-      background: #e50914;
-      border-color: #e50914;
-    }
-    .now-playing {
-      font-size: 13px;
-      color: #fca5a5;
-      margin-bottom: 8px;
-      min-height: 18px;
-    }
-    .player-box {
+    .screen {
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #000;
@@ -115,75 +69,72 @@
       text-align: center;
       padding: 16px;
     }
-    .player-box video {
+    .screen video {
       width: 100%;
       height: 100%;
       outline: none;
     }
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
+    .status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #fca5a5;
+      min-height: 18px;
     }
     .tabs {
       display: flex;
       gap: 8px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
+    }
+    .tab {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid #2c2c3b;
+      background: #12121a;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .tab.active, .tab:hover {
+      background: #e50914;
+      border-color: #e50914;
     }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 12px;
     }
-    .card {
-      background: #161621;
-      border: 1px solid #2b2b3d;
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+    .item {
+      background: #12121a;
+      border: 1px solid #291116;
+      border-radius: 14px;
+      padding: 15px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .card-type {
+    .item:hover {
+      transform: translateY(-3px);
+      border-color: #e50914;
+    }
+    .badge {
       display: inline-block;
       font-size: 11px;
       background: #280a0e;
       color: #ff8288;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       font-weight: bold;
     }
-    .card-title {
-      font-weight: bold;
+    .item-title {
       font-size: 15px;
+      font-weight: bold;
       margin-bottom: 4px;
     }
-    .card-meta {
+    .item-meta {
       font-size: 12px;
       color: #9ca3af;
-    }
-    .card-play {
-      width: 100%;
-      padding: 9px 12px;
-      border: none;
-      border-radius: 9px;
-      background: #e50914;
-      color: #fff;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 13px;
-    }
-    .add-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid #242433;
     }
   </style>
 </head>
@@ -191,146 +142,73 @@
   <div class="wrap">
     <div class="top">
       <div class="brand">CINEMA <span>BOX</span></div>
-      <div class="tag">بدون إعلانات • تشغيل مباشر</div>
+      <div class="tag">تشغيل مباشر • بدون إعلانات</div>
     </div>
 
-    <!-- المشغل المباشر من الجهاز -->
-    <div class="box">
-      <h2>مشغل الفيديو المباشر</h2>
-      <p class="sub">اختر ملف فيديو من جهازك ليشتغل داخل المشغل فوراً بدون روابط أو إعلانات</p>
-
-      <div class="controls">
-        <label class="file-btn" for="videoFile">🎬 اختيار فيديو من الجهاز</label>
-        <input type="file" id="videoFile" accept="video/*" onchange="loadLocalFile(this.files[0])" />
-        <select id="kindSelect">
-          <option value="فيلم">فيلم</option>
-          <option value="مسلسل">مسلسل</option>
-        </select>
+    <div class="player-card">
+      <div class="now-title" id="nowTitle">اختر فيلماً أو مسلسلاً ليشتغل دايركت</div>
+      <div class="now-sub" id="nowSub">اضغط على أي بطاقة بالأسفل وسيتم تشغيلها مباشرة هنا</div>
+      <div class="screen" id="screen">
+        اضغط على أي فيلم أو مسلسل بالأسفل للتشغيل الفوري
       </div>
-
-      <div class="now-playing" id="nowPlaying">لم يتم اختيار فيديو بعد</div>
-
-      <div class="player-box" id="playerBox">
-        اضغط "اختيار فيديو من الجهاز" لتشغيل أي فيلم أو حلقة مباشرة هنا
-      </div>
+      <div class="status" id="status"></div>
     </div>
 
-    <!-- قائمة الأفلام والمسلسلات -->
-    <div class="box">
-      <h2>قائمة الأفلام والمسلسلات</h2>
-      <p class="sub">رتّب أعمالك هنا واضغط "تشغيل بملف من الجهاز" لأي عمل تختاره</p>
-
-      <div class="toolbar">
-        <div class="tabs">
-          <button type="button" class="btn-dark active" onclick="filterItems('all', this)">الكل</button>
-          <button type="button" class="btn-dark" onclick="filterItems('فيلم', this)">أفلام</button>
-          <button type="button" class="btn-dark" onclick="filterItems('مسلسل', this)">مسلسلات</button>
-        </div>
-        <input type="text" id="searchBox" placeholder="ابحث عن فيلم أو مسلسل..." oninput="renderList()" />
-      </div>
-
-      <div class="grid" id="itemsGrid"></div>
-
-      <form class="add-row" id="addForm">
-        <input type="text" id="newTitle" placeholder="اسم الفيلم أو المسلسل" required />
-        <select id="newKind">
-          <option value="فيلم">فيلم</option>
-          <option value="مسلسل">مسلسل</option>
-        </select>
-        <input type="text" id="newSeason" placeholder="الموسم / السنة (اختياري)" style="max-width:190px;" />
-        <button type="submit" class="file-btn">+ إضافة للقائمة</button>
-      </form>
+    <div class="tabs">
+      <button type="button" class="tab active" onclick="setFilter('all', this)">الكل</button>
+      <button type="button" class="tab" onclick="setFilter('فيلم', this)">أفلام</button>
+      <button type="button" class="tab" onclick="setFilter('مسلسل', this)">مسلسلات</button>
     </div>
+
+    <div class="grid" id="grid"></div>
   </div>
 
   <script>
-    let currentObjectUrl = null;
-    let currentFilter = "all";
-    let targetItemTitle = "";
-
-    const defaultItems = [
-      { id: 1, title: "الظل الأحمر", kind: "فيلم", meta: "2026" },
-      { id: 2, title: "ما وراء الأفق", kind: "فيلم", meta: "2026" },
-      { id: 3, title: "ملوك الليل", kind: "مسلسل", meta: "الموسم 1" },
-      { id: 4, title: "الشفرة الأخيرة", kind: "مسلسل", meta: "الموسم 2" }
+    const catalog = [
+      { id: 1, title: "فيلم 1", type: "فيلم", meta: "2026", file: "movie1.mp4" },
+      { id: 2, title: "فيلم 2", type: "فيلم", meta: "2026", file: "movie2.mp4" },
+      { id: 3, title: "مسلسل 1 - الحلقة 1", type: "مسلسل", meta: "الموسم 1", file: "series1.mp4" },
+      { id: 4, title: "مسلسل 2 - الحلقة 1", type: "مسلسل", meta: "الموسم 1", file: "series2.mp4" }
     ];
 
-    let items = JSON.parse(localStorage.getItem("cb_clean_items_v1")) || defaultItems;
+    let currentFilter = "all";
 
-    function loadLocalFile(file) {
-      if (!file) return;
-
-      if (currentObjectUrl) {
-        URL.revokeObjectURL(currentObjectUrl);
-      }
-
-      currentObjectUrl = URL.createObjectURL(file);
-      const kind = document.getElementById("kindSelect").value;
-      const label = targetItemTitle ? `${kind}: ${targetItemTitle} (${file.name})` : `${kind}: ${file.name}`;
-      targetItemTitle = "";
-
-      document.getElementById("nowPlaying").textContent = `يتم التشغيل الآن — ${label}`;
-      document.getElementById("playerBox").innerHTML = `
-        <video src="${currentObjectUrl}" controls autoplay playsinline></video>
-      `;
-    }
-
-    function selectForItem(title, kind) {
-      targetItemTitle = title;
-      document.getElementById("kindSelect").value = kind;
-      document.getElementById("videoFile").click();
-    }
-
-    function filterItems(kind, btn) {
-      currentFilter = kind;
-      document.querySelectorAll(".tabs .btn-dark").forEach(b => b.classList.remove("active"));
+    function setFilter(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      renderList();
+      renderGrid();
     }
 
-    function renderList() {
-      const q = document.getElementById("searchBox").value.trim().toLowerCase();
-      const grid = document.getElementById("itemsGrid");
+    function playDirect(item) {
+      const screen = document.getElementById("screen");
+      const status = document.getElementById("status");
+      document.getElementById("nowTitle").textContent = item.title;
+      document.getElementById("nowSub").textContent = `${item.type} • ${item.meta}`;
+      status.textContent = "";
 
-      const filtered = items.filter(item => {
-        const matchKind = currentFilter === "all" || item.kind === currentFilter;
-        const matchSearch = !q || item.title.toLowerCase().includes(q) || (item.meta || "").toLowerCase().includes(q);
-        return matchKind && matchSearch;
+      screen.innerHTML = `<video id="vidPlayer" src="${item.file}" controls autoplay playsinline></video>`;
+
+      const vid = document.getElementById("vidPlayer");
+      vid.addEventListener("error", () => {
+        status.textContent = `ملف (${item.file}) غير موجود بعد في المستودع. ارفع ملف ${item.file} داخل المستودع ليشتغل دايركت.`;
       });
+    }
 
-      if (!filtered.length) {
-        grid.innerHTML = `<p style="color:#9ca3af; grid-column:1/-1; text-align:center; padding:16px;">لا توجد عناصر مطابقة.</p>`;
-        return;
-      }
+    function renderGrid() {
+      const grid = document.getElementById("grid");
+      const list = catalog.filter(x => currentFilter === "all" || x.type === currentFilter);
 
-      grid.innerHTML = filtered.map(item => `
-        <div class="card">
-          <div>
-            <span class="card-type">${item.kind}</span>
-            <div class="card-title">${item.title}</div>
-            <div class="card-meta">${item.meta || "عمل محفوظ"}</div>
-          </div>
-          <button type="button" class="card-play" onclick="selectForItem('${item.title.replace(/'/g, "\\'")}', '${item.kind}')">
-            ▶ تشغيل من الجهاز
-          </button>
+      grid.innerHTML = list.map(item => `
+        <div class="item" onclick='playDirect(${JSON.stringify(item)})'>
+          <span class="badge">${item.type}</span>
+          <div class="item-title">${item.title}</div>
+          <div class="item-meta">${item.meta}</div>
         </div>
       `).join("");
     }
 
-    document.getElementById("addForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = document.getElementById("newTitle").value.trim();
-      const kind = document.getElementById("newKind").value;
-      const meta = document.getElementById("newSeason").value.trim() || "2026";
-      if (!title) return;
-
-      items.unshift({ id: Date.now(), title, kind, meta });
-      localStorage.setItem("cb_clean_items_v1", JSON.stringify(items));
-      e.target.reset();
-      renderList();
-    });
-
-    renderList();
+    renderGrid();
   </script>
 </body>
 </html>
