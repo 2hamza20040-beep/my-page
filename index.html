@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CINEMA BOX | أفلام ومسلسلات</title>
+  <title>✦ CINEMA BOX ✦ | أفلام ومسلسلات</title>
   <style>
     :root {
-      --bg: #050508;
-      --surface: #0e0e15;
-      --surface-2: #161622;
+      --bg: #050507;
+      --surface: #0d0d13;
+      --surface-2: #151520;
       --red: #e50914;
+      --red-dark: #7f050b;
       --red-soft: rgba(229, 9, 20, 0.16);
-      --border: rgba(229, 9, 20, 0.25);
-      --line: rgba(255, 255, 255, 0.08);
+      --border: rgba(229, 9, 20, 0.34);
+      --line: rgba(255, 255, 255, 0.09);
       --text: #ffffff;
-      --muted: #9ca3af;
+      --muted: #a1a1aa;
       --max-w: 1120px;
       --cols: repeat(auto-fill, minmax(220px, 1fr));
       --pad: 22px;
@@ -33,7 +34,7 @@
     }
 
     body[data-device="desktop"] {
-      --max-w: 1320px;
+      --max-w: 1340px;
       --cols: repeat(4, minmax(0, 1fr));
       --pad: 28px;
     }
@@ -41,9 +42,10 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: Arial, Tahoma, sans-serif;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
       background:
-        radial-gradient(circle at top right, rgba(229, 9, 20, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 0%, rgba(229, 9, 20, 0.2), transparent 38%),
+        radial-gradient(circle at 15% 100%, rgba(127, 5, 11, 0.22), transparent 42%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -63,8 +65,8 @@
       flex-wrap: wrap;
       gap: 12px;
       padding-bottom: 16px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
 
     .brand-group {
@@ -77,6 +79,12 @@
     .brand {
       font-size: 24px;
       font-weight: 900;
+      letter-spacing: 0.6px;
+    }
+
+    .brand .orn {
+      color: var(--red);
+      margin: 0 4px;
     }
 
     .brand span { color: var(--red); }
@@ -84,7 +92,7 @@
     .device-pill {
       background: var(--red-soft);
       border: 1px solid var(--border);
-      color: #ff8a90;
+      color: #ff9499;
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 12px;
@@ -114,6 +122,16 @@
     .mode-btn.active {
       background: var(--red);
       color: #fff;
+    }
+
+    .orn-divider {
+      text-align: center;
+      color: #ff6b72;
+      font-size: 12px;
+      letter-spacing: 6px;
+      margin-bottom: 18px;
+      opacity: 0.85;
+      user-select: none;
     }
 
     .toolbar {
@@ -147,6 +165,13 @@
       border-color: var(--red);
     }
 
+    .right-tools {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
     input, select {
       padding: 10px 13px;
       border-radius: 11px;
@@ -159,6 +184,10 @@
 
     input:focus, select:focus { border-color: var(--red); }
 
+    .pc-only { display: none; }
+
+    body[data-device="desktop"] .pc-only { display: inline-block; }
+
     .grid {
       display: grid;
       grid-template-columns: var(--cols);
@@ -168,7 +197,8 @@
     body[data-device="desktop"] .grid { gap: 20px; }
 
     .card {
-      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+      position: relative;
+      background: linear-gradient(165deg, var(--surface-2) 0%, var(--surface) 75%);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 16px;
@@ -176,12 +206,13 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .card:hover {
       transform: translateY(-4px);
       border-color: var(--red);
+      box-shadow: 0 14px 32px rgba(229, 9, 20, 0.14);
     }
 
     .badge {
@@ -189,7 +220,7 @@
       font-size: 11px;
       background: var(--red-soft);
       border: 1px solid var(--border);
-      color: #ff8a90;
+      color: #ff9499;
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
@@ -198,8 +229,9 @@
 
     .title {
       font-size: 16px;
-      font-weight: bold;
+      font-weight: 800;
       margin-bottom: 5px;
+      line-height: 1.45;
     }
 
     body[data-device="desktop"] .title { font-size: 18px; }
@@ -209,10 +241,10 @@
       color: var(--muted);
     }
 
-    .file-label {
+    .file-tag {
       font-size: 11px;
       color: #fca5a5;
-      margin-top: 6px;
+      margin-top: 7px;
       direction: ltr;
       text-align: right;
     }
@@ -223,16 +255,18 @@
       text-decoration: none;
       padding: 11px 14px;
       border-radius: 11px;
-      background: var(--red);
+      background: linear-gradient(90deg, var(--red) 0%, #b3060f 100%);
       color: #fff;
       font-weight: bold;
       font-size: 13px;
     }
 
+    .watch-btn:hover { opacity: 0.94; }
+
     .add-box {
-      margin-top: 26px;
+      margin-top: 28px;
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
     }
@@ -241,6 +275,8 @@
       font-size: 15px;
       margin-bottom: 6px;
     }
+
+    .add-box h2 span { color: var(--red); }
 
     .add-hint {
       font-size: 12px;
@@ -281,7 +317,7 @@
   <div class="wrap">
     <div class="top">
       <div class="brand-group">
-        <div class="brand">CINEMA <span>BOX</span></div>
+        <div class="brand"><span class="orn">✦</span>CINEMA <span>BOX</span><span class="orn">✦</span></div>
         <span class="device-pill" id="deviceBadge">جاري التحديد...</span>
       </div>
 
@@ -293,21 +329,30 @@
       </div>
     </div>
 
+    <div class="orn-divider">◈ ✦ ◈ ✦ ◈</div>
+
     <div class="toolbar">
       <div class="tabs">
-        <button type="button" class="tab active" onclick="filterList('all', this)">الكل</button>
-        <button type="button" class="tab" onclick="filterList('فيلم', this)">أفلام</button>
-        <button type="button" class="tab" onclick="filterList('مسلسل', this)">مسلسلات</button>
+        <button type="button" class="tab active" onclick="filterList('all', this)">✦ الكل</button>
+        <button type="button" class="tab" onclick="filterList('فيلم', this)">🎬 أفلام</button>
+        <button type="button" class="tab" onclick="filterList('مسلسل', this)">📺 مسلسلات</button>
       </div>
 
-      <input type="text" id="searchInput" placeholder="ابحث عن فيلم أو مسلسل..." oninput="render()" />
+      <div class="right-tools">
+        <input type="text" id="searchInput" placeholder="ابحث عن فيلم أو مسلسل..." oninput="render()" />
+        <select id="sortSelect" class="pc-only" onchange="render()">
+          <option value="default">ترتيب: افتراضي</option>
+          <option value="title">ترتيب: الاسم</option>
+          <option value="type">ترتيب: النوع</option>
+        </select>
+      </div>
     </div>
 
     <div class="grid" id="grid"></div>
 
     <div class="add-box">
-      <h2>إضافة فيلم أو مسلسل</h2>
-      <p class="add-hint">اكتب اسم ملف الفيديو الموجود داخل المستودع (مثل: film3.mp4) ليشتغل لحاله في المشغل</p>
+      <h2><span>✦</span> إضافة عمل إلى القائمة</h2>
+      <p class="add-hint">اكتب اسم ملف الفيديو الموجود في المستودع (مثل: movie3.mp4) أو أضف الأعمال مباشرة في ملف movies.js</p>
       <form class="add-form" id="addForm">
         <input type="text" id="newTitle" placeholder="اسم الفيلم أو المسلسل" required />
         <select id="newKind">
@@ -321,15 +366,11 @@
     </div>
   </div>
 
+  <script src="movies.js"></script>
   <script>
-    const defaultItems = [
-      { title: "فيلم 1", type: "فيلم", meta: "2026", file: "movie1.mp4" },
-      { title: "فيلم 2", type: "فيلم", meta: "2026", file: "movie2.mp4" },
-      { title: "مسلسل 1 - الحلقة 1", type: "مسلسل", meta: "الموسم 1", file: "series1.mp4" },
-      { title: "مسلسل 2 - الحلقة 1", type: "مسلسل", meta: "الموسم 1", file: "series2.mp4" }
-    ];
-
-    let items = JSON.parse(localStorage.getItem("cb_standalone_v1")) || defaultItems;
+    const baseMovies = Array.isArray(window.MOVIES_DATA) ? MOVIES_DATA : (typeof MOVIES_DATA !== "undefined" ? MOVIES_DATA : []);
+    const extraMovies = JSON.parse(localStorage.getItem("cb_extra_movies_v2") || "[]");
+    let items = [...extraMovies, ...baseMovies];
     let currentType = "all";
     let deviceMode = localStorage.getItem("cb_device_mode") || "auto";
 
@@ -374,16 +415,24 @@
 
     function render() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sortEl = document.getElementById("sortSelect");
+      const sortBy = sortEl ? sortEl.value : "default";
       const grid = document.getElementById("grid");
 
-      const list = items.filter(x => {
+      let list = items.filter(x => {
         const okType = currentType === "all" || x.type === currentType;
         const okQuery = !q || x.title.toLowerCase().includes(q) || (x.meta || "").toLowerCase().includes(q);
         return okType && okQuery;
       });
 
+      if (sortBy === "title") {
+        list = [...list].sort((a, b) => a.title.localeCompare(b.title, "ar"));
+      } else if (sortBy === "type") {
+        list = [...list].sort((a, b) => a.type.localeCompare(b.type, "ar"));
+      }
+
       if (!list.length) {
-        grid.innerHTML = `<p style="color:#9ca3af; grid-column:1/-1; text-align:center; padding:24px;">لا توجد عناصر هنا حالياً.</p>`;
+        grid.innerHTML = `<p style="color:#a1a1aa; grid-column:1/-1; text-align:center; padding:24px;">لا توجد أعمال مطابقة.</p>`;
         return;
       }
 
@@ -394,12 +443,12 @@
         return `
           <div class="card">
             <div>
-              <span class="badge">${item.type}</span>
+              <span class="badge">✦ ${item.type}</span>
               <div class="title">${item.title}</div>
               <div class="meta">${item.meta || "عمل جاهز"}</div>
-              <div class="file-label">${item.file}</div>
+              <div class="file-tag">${item.file}</div>
             </div>
-            <a class="watch-btn" href="${url}">▶ تشغيل الفيلم</a>
+            <a class="watch-btn" href="${url}">▶ تشغيل الآن</a>
           </div>
         `;
       }).join("");
@@ -413,8 +462,10 @@
       const file = document.getElementById("newFile").value.trim();
       if (!title || !file) return;
 
-      items.unshift({ title, type, meta, file });
-      localStorage.setItem("cb_standalone_v1", JSON.stringify(items));
+      const added = { title, type, meta, file };
+      extraMovies.unshift(added);
+      localStorage.setItem("cb_extra_movies_v2", JSON.stringify(extraMovies));
+      items = [...extraMovies, ...baseMovies];
       e.target.reset();
       render();
     });
