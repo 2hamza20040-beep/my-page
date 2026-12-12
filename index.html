@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CINEMA BOX</title>
+  <title>CINEMA BOX | أفلام ومسلسلات</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: Arial, Tahoma, sans-serif;
-      background: #07070a;
+      background: #060609;
       color: #ffffff;
       min-height: 100vh;
       padding: 20px;
     }
     .wrap {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
     .top {
@@ -23,7 +23,7 @@
       align-items: center;
       margin-bottom: 18px;
       padding-bottom: 12px;
-      border-bottom: 1px solid #261014;
+      border-bottom: 1px solid #2b1015;
     }
     .brand {
       font-size: 22px;
@@ -32,15 +32,15 @@
     }
     .brand span { color: #e50914; }
     .tag {
-      background: #24090c;
+      background: #26090d;
       color: #ff7b82;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
     }
     .box {
-      background: #111118;
-      border: 1px solid #2a1116;
+      background: #101017;
+      border: 1px solid #2c1217;
       border-radius: 16px;
       padding: 18px;
       margin-bottom: 20px;
@@ -55,15 +55,17 @@
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
+    input, select {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #2d2d3b;
+      background: #08080d;
+      color: #fff;
+      font-size: 14px;
+    }
     input {
       flex: 1;
       min-width: 220px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid #2e2e3a;
-      background: #09090e;
-      color: #fff;
-      font-size: 14px;
     }
     button {
       padding: 11px 18px;
@@ -74,6 +76,12 @@
       font-weight: bold;
       cursor: pointer;
       font-size: 14px;
+    }
+    .now-playing {
+      font-size: 13px;
+      color: #fca5a5;
+      margin-bottom: 8px;
+      min-height: 18px;
     }
     .player-area {
       width: 100%;
@@ -101,13 +109,13 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
       gap: 12px;
       margin-top: 12px;
     }
     .card {
-      background: #171722;
-      border: 1px solid #2b2b3b;
+      background: #161621;
+      border: 1px solid #2b2b3d;
       border-radius: 12px;
       padding: 14px;
     }
@@ -141,43 +149,48 @@
   <div class="wrap">
     <div class="top">
       <div class="brand">CINEMA <span>BOX</span></div>
-      <div class="tag">بدون إعلانات</div>
+      <div class="tag">أفلام ومسلسلات</div>
     </div>
 
     <div class="box">
-      <h2>تشغيل عبر رابط</h2>
+      <h2>مشغل الأفلام والمسلسلات عبر الرابط</h2>
       <div class="row">
-        <input id="urlInput" type="url" placeholder="الصق رابط فيديو مباشر (مثال: https://.../video.mp4)" />
+        <select id="typeSelect">
+          <option value="فيلم">فيلم</option>
+          <option value="مسلسل">مسلسل</option>
+        </select>
+        <input id="urlInput" type="url" placeholder="الصق رابط الفيديو أو التضمين هنا..." />
         <button type="button" onclick="runVideo()">تشغيل</button>
       </div>
+      <div class="now-playing" id="nowPlaying"></div>
       <div class="player-area" id="playerArea">
-        الصق رابط فيديو ثم اضغط تشغيل
+        اختر (فيلم أو مسلسل)، الصق الرابط، ثم اضغط تشغيل
       </div>
       <div class="msg" id="msg"></div>
     </div>
 
     <div class="box">
-      <h2>مواقع ومصادر للحصول على مقاطع وأفلام</h2>
+      <h2>مواقع مشهورة للأفلام والمسلسلات</h2>
       <div class="grid">
         <div class="card">
+          <div class="card-title">Netflix</div>
+          <div class="card-desc">منصة عالمية مشهورة للأفلام والمسلسلات والأعمال الأصلية.</div>
+          <a href="https://www.netflix.com/" target="_blank" rel="noopener noreferrer">فتح الموقع ↗</a>
+        </div>
+        <div class="card">
+          <div class="card-title">Shahid</div>
+          <div class="card-desc">منصة معروفة للمسلسلات العربية والعالمية والأفلام.</div>
+          <a href="https://shahid.mbc.net/" target="_blank" rel="noopener noreferrer">فتح الموقع ↗</a>
+        </div>
+        <div class="card">
+          <div class="card-title">Prime Video</div>
+          <div class="card-desc">مكتبة واسعة من الأفلام والمسلسلات المتنوعة.</div>
+          <a href="https://www.primevideo.com/" target="_blank" rel="noopener noreferrer">فتح الموقع ↗</a>
+        </div>
+        <div class="card">
           <div class="card-title">Internet Archive</div>
-          <div class="card-desc">أرشيف يضم أفلاماً ومقاطع عامة وملفات فيديو متنوعة.</div>
-          <a href="https://archive.org/details/movies" target="_blank" rel="noopener noreferrer">زيارة الموقع ↗</a>
-        </div>
-        <div class="card">
-          <div class="card-title">Wikimedia Commons</div>
-          <div class="card-desc">مكتبة وسائط مفتوحة تضم مقاطع فيديو قصيرة وأعمالاً عامة.</div>
-          <a href="https://commons.wikimedia.org/wiki/Category:Videos" target="_blank" rel="noopener noreferrer">زيارة الموقع ↗</a>
-        </div>
-        <div class="card">
-          <div class="card-title">Pexels Videos</div>
-          <div class="card-desc">مقاطع فيديو عالية الجودة وسريعة التحميل بدون إعلانات.</div>
-          <a href="https://www.pexels.com/videos/" target="_blank" rel="noopener noreferrer">زيارة الموقع ↗</a>
-        </div>
-        <div class="card">
-          <div class="card-title">Pixabay Videos</div>
-          <div class="card-desc">مقاطع مباشرة وخفيفة لتجربة المشغل بسهولة.</div>
-          <a href="https://pixabay.com/videos/" target="_blank" rel="noopener noreferrer">زيارة الموقع ↗</a>
+          <div class="card-desc">أرشيف يضم أفلاماً وحلقات ومسلسلات قديمة وعامة متنوعة.</div>
+          <a href="https://archive.org/details/movies" target="_blank" rel="noopener noreferrer">فتح الموقع ↗</a>
         </div>
       </div>
     </div>
@@ -185,9 +198,9 @@
     <div class="box">
       <h2>التعليمات</h2>
       <ol>
-        <li>اختر مصدراً من القائمة بالأعلى أو احصل على رابط فيديو مباشر (مثل <code>.mp4</code>).</li>
-        <li>الصق الرابط في خانة التشغيل واضغط <strong>تشغيل</strong>.</li>
-        <li>لإضافة موقع جديد تحت المشغل، عدّل كروت <code>class="card"</code> داخل ملف <code>index.html</code> ثم اضغط <strong>Commit changes</strong>.</li>
+        <li>حدّد نوع المحتوى من القائمة: <strong>فيلم</strong> أو <strong>مسلسل</strong>.</li>
+        <li>الصق الرابط في خانة التشغيل واضغط <strong>تشغيل</strong> ليظهر داخل المشغل.</li>
+        <li>لتعديل أو إضافة مواقع مشهورة تحت المشغل، افتح <code>index.html</code> وعدّل بطاقات <code>class="card"</code> ثم اضغط <strong>Commit changes</strong>.</li>
       </ol>
     </div>
   </div>
@@ -195,13 +208,17 @@
   <script>
     function runVideo() {
       const input = document.getElementById("urlInput");
+      const typeSelect = document.getElementById("typeSelect");
+      const nowPlaying = document.getElementById("nowPlaying");
       const area = document.getElementById("playerArea");
       const msg = document.getElementById("msg");
       const raw = input.value.trim();
+
       msg.textContent = "";
+      nowPlaying.textContent = "";
 
       if (!raw) {
-        msg.textContent = "اكتب أو الصق رابطاً أولاً.";
+        msg.textContent = "الصق رابطاً أولاً.";
         return;
       }
 
@@ -214,15 +231,17 @@
         }
         validUrl = u.href;
       } catch {
-        msg.textContent = "الرابط غير صحيح.";
+        msg.textContent = "صيغة الرابط غير صحيحة.";
         return;
       }
+
+      nowPlaying.textContent = `النوع المحدد: ${typeSelect.value}`;
 
       if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(validUrl)) {
         area.innerHTML = `<video src="${validUrl}" controls autoplay playsinline></video>`;
       } else {
         area.innerHTML = `<iframe src="${validUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-        msg.textContent = "تم فتح الرابط في الإطار. إذا لم يشتغل، استخدم رابط ملف مباشر ينتهي بـ .mp4";
+        msg.textContent = "إذا لم يشتغل الرابط داخل الإطار، فالموقع المصدر قد يمنع التضمين الخارجي.";
       }
     }
   </script>
