@@ -20,21 +20,18 @@
       --pad: 22px;
     }
 
-    /* وضع الجوال تلقائياً أو يدوياً */
     body[data-device="mobile"] {
       --max-w: 620px;
       --cols: repeat(2, minmax(0, 1fr));
       --pad: 14px;
     }
 
-    /* وضع الآيباد تلقائياً أو يدوياً */
     body[data-device="tablet"] {
       --max-w: 920px;
       --cols: repeat(3, minmax(0, 1fr));
       --pad: 20px;
     }
 
-    /* وضع الكمبيوتر تلقائياً أو يدوياً */
     body[data-device="desktop"] {
       --max-w: 1320px;
       --cols: repeat(4, minmax(0, 1fr));
@@ -80,7 +77,6 @@
     .brand {
       font-size: 24px;
       font-weight: 900;
-      letter-spacing: 0.4px;
     }
 
     .brand span { color: var(--red); }
@@ -120,7 +116,6 @@
       color: #fff;
     }
 
-    /* شريط أدوات أوضح على الكمبيوتر والآيباد */
     .toolbar {
       display: flex;
       justify-content: space-between;
@@ -152,13 +147,6 @@
       border-color: var(--red);
     }
 
-    .controls-right {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
     input, select {
       padding: 10px 13px;
       border-radius: 11px;
@@ -169,19 +157,7 @@
       outline: none;
     }
 
-    input:focus, select:focus {
-      border-color: var(--red);
-    }
-
-    .pc-extra {
-      display: none;
-      gap: 8px;
-      align-items: center;
-    }
-
-    body[data-device="desktop"] .pc-extra {
-      display: flex;
-    }
+    input:focus, select:focus { border-color: var(--red); }
 
     .grid {
       display: grid;
@@ -189,9 +165,7 @@
       gap: 16px;
     }
 
-    body[data-device="desktop"] .grid {
-      gap: 20px;
-    }
+    body[data-device="desktop"] .grid { gap: 20px; }
 
     .card {
       background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
@@ -202,13 +176,12 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
     .card:hover {
       transform: translateY(-4px);
       border-color: var(--red);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
     }
 
     .badge {
@@ -227,28 +200,21 @@
       font-size: 16px;
       font-weight: bold;
       margin-bottom: 5px;
-      line-height: 1.4;
     }
 
-    body[data-device="desktop"] .title {
-      font-size: 18px;
-    }
+    body[data-device="desktop"] .title { font-size: 18px; }
 
     .meta {
       font-size: 12px;
       color: var(--muted);
     }
 
-    .pc-details {
-      display: none;
-      font-size: 12px;
-      color: #cbd5e1;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.08);
-    }
-
-    body[data-device="desktop"] .pc-details {
-      display: block;
+    .file-label {
+      font-size: 11px;
+      color: #fca5a5;
+      margin-top: 6px;
+      direction: ltr;
+      text-align: right;
     }
 
     .watch-btn {
@@ -263,10 +229,6 @@
       font-size: 13px;
     }
 
-    .watch-btn:hover {
-      opacity: 0.92;
-    }
-
     .add-box {
       margin-top: 26px;
       background: var(--surface);
@@ -277,6 +239,12 @@
 
     .add-box h2 {
       font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .add-hint {
+      font-size: 12px;
+      color: var(--muted);
       margin-bottom: 12px;
     }
 
@@ -317,7 +285,7 @@
         <span class="device-pill" id="deviceBadge">جاري التحديد...</span>
       </div>
 
-      <div class="mode-switch" title="تبديل وضع العرض يدوياً أو تلقائياً">
+      <div class="mode-switch">
         <button type="button" class="mode-btn" data-mode="auto" onclick="setDeviceMode('auto')">تلقائي</button>
         <button type="button" class="mode-btn" data-mode="mobile" onclick="setDeviceMode('mobile')">جوال</button>
         <button type="button" class="mode-btn" data-mode="tablet" onclick="setDeviceMode('tablet')">آيباد</button>
@@ -332,22 +300,14 @@
         <button type="button" class="tab" onclick="filterList('مسلسل', this)">مسلسلات</button>
       </div>
 
-      <div class="controls-right">
-        <input type="text" id="searchInput" placeholder="ابحث عن فيلم أو مسلسل..." oninput="render()" />
-        <div class="pc-extra">
-          <select id="sortSelect" onchange="render()">
-            <option value="default">ترتيب: افتراضي</option>
-            <option value="title">ترتيب: أبجدي</option>
-            <option value="type">ترتيب: النوع</option>
-          </select>
-        </div>
-      </div>
+      <input type="text" id="searchInput" placeholder="ابحث عن فيلم أو مسلسل..." oninput="render()" />
     </div>
 
     <div class="grid" id="grid"></div>
 
     <div class="add-box">
-      <h2>إضافة عمل إلى القائمة</h2>
+      <h2>إضافة فيلم أو مسلسل</h2>
+      <p class="add-hint">اكتب اسم ملف الفيديو الموجود داخل المستودع (مثل: film3.mp4) ليشتغل لحاله في المشغل</p>
       <form class="add-form" id="addForm">
         <input type="text" id="newTitle" placeholder="اسم الفيلم أو المسلسل" required />
         <select id="newKind">
@@ -355,7 +315,7 @@
           <option value="مسلسل">مسلسل</option>
         </select>
         <input type="text" id="newMeta" placeholder="السنة أو الموسم (مثال: 2026)" />
-        <input type="url" id="newSrc" placeholder="رابط الفيديو المباشر أو التضمين" required />
+        <input type="text" id="newFile" placeholder="اسم الملف في المستودع (مثال: movie3.mp4)" required />
         <button type="submit" class="btn-red">+ إضافة</button>
       </form>
     </div>
@@ -363,33 +323,13 @@
 
   <script>
     const defaultItems = [
-      {
-        title: "فيلم 1",
-        type: "فيلم",
-        meta: "2026",
-        src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
-      },
-      {
-        title: "فيلم 2",
-        type: "فيلم",
-        meta: "2026",
-        src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
-      },
-      {
-        title: "مسلسل 1 - الحلقة 1",
-        type: "مسلسل",
-        meta: "الموسم 1",
-        src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
-      },
-      {
-        title: "مسلسل 2 - الحلقة 1",
-        type: "مسلسل",
-        meta: "الموسم 1",
-        src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
-      }
+      { title: "فيلم 1", type: "فيلم", meta: "2026", file: "movie1.mp4" },
+      { title: "فيلم 2", type: "فيلم", meta: "2026", file: "movie2.mp4" },
+      { title: "مسلسل 1 - الحلقة 1", type: "مسلسل", meta: "الموسم 1", file: "series1.mp4" },
+      { title: "مسلسل 2 - الحلقة 1", type: "مسلسل", meta: "الموسم 1", file: "series2.mp4" }
     ];
 
-    let items = JSON.parse(localStorage.getItem("cb_items_v2")) || defaultItems;
+    let items = JSON.parse(localStorage.getItem("cb_standalone_v1")) || defaultItems;
     let currentType = "all";
     let deviceMode = localStorage.getItem("cb_device_mode") || "auto";
 
@@ -397,10 +337,8 @@
       const w = window.innerWidth;
       const ua = navigator.userAgent || "";
       const isIPad = /iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      const isTabletSize = w >= 640 && w <= 1024;
-
       if (w < 640) return "mobile";
-      if (isIPad || isTabletSize) return "tablet";
+      if (isIPad || (w >= 640 && w <= 1024)) return "tablet";
       return "desktop";
     }
 
@@ -436,40 +374,32 @@
 
     function render() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const sortEl = document.getElementById("sortSelect");
-      const sortBy = sortEl ? sortEl.value : "default";
       const grid = document.getElementById("grid");
 
-      let list = items.filter(x => {
+      const list = items.filter(x => {
         const okType = currentType === "all" || x.type === currentType;
         const okQuery = !q || x.title.toLowerCase().includes(q) || (x.meta || "").toLowerCase().includes(q);
         return okType && okQuery;
       });
 
-      if (sortBy === "title") {
-        list = [...list].sort((a, b) => a.title.localeCompare(b.title, "ar"));
-      } else if (sortBy === "type") {
-        list = [...list].sort((a, b) => a.type.localeCompare(b.type, "ar"));
-      }
-
       if (!list.length) {
-        grid.innerHTML = `<p style="color:#9ca3af; grid-column:1/-1; text-align:center; padding:24px;">لا توجد نتائج مطابقة.</p>`;
+        grid.innerHTML = `<p style="color:#9ca3af; grid-column:1/-1; text-align:center; padding:24px;">لا توجد عناصر هنا حالياً.</p>`;
         return;
       }
 
       const activeDevice = document.body.getAttribute("data-device") || "desktop";
 
       grid.innerHTML = list.map(item => {
-        const url = `watch.html?title=${encodeURIComponent(item.title)}&type=${encodeURIComponent(item.type)}&meta=${encodeURIComponent(item.meta || "")}&src=${encodeURIComponent(item.src)}&device=${encodeURIComponent(activeDevice)}`;
+        const url = `watch.html?title=${encodeURIComponent(item.title)}&type=${encodeURIComponent(item.type)}&meta=${encodeURIComponent(item.meta || "")}&file=${encodeURIComponent(item.file)}&device=${encodeURIComponent(activeDevice)}`;
         return `
           <div class="card">
             <div>
               <span class="badge">${item.type}</span>
               <div class="title">${item.title}</div>
-              <div class="meta">${item.meta || "عمل متاح"}</div>
-              <div class="pc-details">جاهز للتشغيل الفوري في نافذة المشغل الموسّعة</div>
+              <div class="meta">${item.meta || "عمل جاهز"}</div>
+              <div class="file-label">${item.file}</div>
             </div>
-            <a class="watch-btn" href="${url}">▶ تشغيل الآن</a>
+            <a class="watch-btn" href="${url}">▶ تشغيل الفيلم</a>
           </div>
         `;
       }).join("");
@@ -480,11 +410,11 @@
       const title = document.getElementById("newTitle").value.trim();
       const type = document.getElementById("newKind").value;
       const meta = document.getElementById("newMeta").value.trim() || "2026";
-      const src = document.getElementById("newSrc").value.trim();
-      if (!title || !src) return;
+      const file = document.getElementById("newFile").value.trim();
+      if (!title || !file) return;
 
-      items.unshift({ title, type, meta, src });
-      localStorage.setItem("cb_items_v2", JSON.stringify(items));
+      items.unshift({ title, type, meta, file });
+      localStorage.setItem("cb_standalone_v1", JSON.stringify(items));
       e.target.reset();
       render();
     });
