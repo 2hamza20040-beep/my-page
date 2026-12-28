@@ -204,8 +204,9 @@
       border-radius: 999px;
       backdrop-filter: blur(8px);
     }
-    .nav-btn {
+    .nav-btn, .nav-link {
       border: none;
+      text-decoration: none;
       background: transparent;
       color: #f5eee3;
       font-family: "Amiri", serif;
@@ -221,7 +222,12 @@
       font-weight: 700;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
-    .nav-btn:active { transform: scale(0.97); }
+    .nav-link {
+      background: linear-gradient(135deg, #7d2438, #4d1422);
+      color: #fff;
+      border: 1px solid rgba(197, 155, 99, 0.55);
+    }
+    .nav-btn:active, .nav-link:active { transform: scale(0.97); }
 
     .page {
       display: none;
@@ -465,6 +471,7 @@
       <button class="nav-btn active" data-tab="0" onclick="showTab(0)">الغلاف</button>
       <button class="nav-btn" data-tab="1" onclick="showTab(1)">الرسالة</button>
       <button class="nav-btn" data-tab="2" onclick="showTab(2)">سنة أحبك أضل</button>
+      <a class="nav-link" href="./memories.html">الذكريات ←</a>
     </nav>
 
     <!-- الصفحة 1: الغلاف -->
