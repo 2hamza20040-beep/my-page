@@ -3,482 +3,608 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>✦ CINEMA BOX ✦ | أفلام ومسلسلات</title>
+  <title>إهداء فطوم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050507;
-      --surface: #0d0d13;
-      --surface-2: #151520;
-      --red: #e50914;
-      --red-dark: #7f050b;
-      --red-soft: rgba(229, 9, 20, 0.16);
-      --border: rgba(229, 9, 20, 0.34);
-      --line: rgba(255, 255, 255, 0.09);
-      --text: #ffffff;
-      --muted: #a1a1aa;
-      --max-w: 1120px;
-      --cols: repeat(auto-fill, minmax(220px, 1fr));
-      --pad: 22px;
+      --bg-dark: #161113;
+      --burgundy: #591c2b;
+      --burgundy-deep: #3a1921;
+      --burgundy-btn: #6c1e30;
+      --cream: #f5eee3;
+      --gold: #c59b63;
+      --rose: #9e1b32;
     }
 
-    body[data-device="mobile"] {
-      --max-w: 620px;
-      --cols: repeat(2, minmax(0, 1fr));
-      --pad: 14px;
-    }
-
-    body[data-device="tablet"] {
-      --max-w: 920px;
-      --cols: repeat(3, minmax(0, 1fr));
-      --pad: 20px;
-    }
-
-    body[data-device="desktop"] {
-      --max-w: 1340px;
-      --cols: repeat(4, minmax(0, 1fr));
-      --pad: 28px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
     body {
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 85% 0%, rgba(229, 9, 20, 0.2), transparent 38%),
-        radial-gradient(circle at 15% 100%, rgba(127, 5, 11, 0.22), transparent 42%),
-        var(--bg);
-      color: var(--text);
       min-height: 100vh;
-    }
-
-    .wrap {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: var(--pad);
-      transition: max-width 0.2s ease, padding 0.2s ease;
-    }
-
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-    }
-
-    .brand .orn {
-      color: var(--red);
-      margin: 0 4px;
-    }
-
-    .brand span { color: var(--red); }
-
-    .device-pill {
-      background: var(--red-soft);
-      border: 1px solid var(--border);
-      color: #ff9499;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    .mode-switch {
-      display: flex;
-      gap: 6px;
-      background: var(--surface);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-    }
-
-    .mode-btn {
-      padding: 6px 11px;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background: var(--red);
-      color: #fff;
-    }
-
-    .orn-divider {
-      text-align: center;
-      color: #ff6b72;
-      font-size: 12px;
-      letter-spacing: 6px;
-      margin-bottom: 18px;
-      opacity: 0.85;
-      user-select: none;
-    }
-
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tab {
-      padding: 10px 16px;
-      border-radius: 11px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: #fff;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .tab.active, .tab:hover {
-      background: var(--red);
-      border-color: var(--red);
-    }
-
-    .right-tools {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    input, select {
-      padding: 10px 13px;
-      border-radius: 11px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: #fff;
-      font-size: 13px;
-      outline: none;
-    }
-
-    input:focus, select:focus { border-color: var(--red); }
-
-    .pc-only { display: none; }
-
-    body[data-device="desktop"] .pc-only { display: inline-block; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: var(--cols);
-      gap: 16px;
-    }
-
-    body[data-device="desktop"] .grid { gap: 20px; }
-
-    .card {
-      position: relative;
-      background: linear-gradient(165deg, var(--surface-2) 0%, var(--surface) 75%);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
+      background: radial-gradient(circle at top, #36131c 0%, var(--bg-dark) 68%);
+      color: var(--cream);
+      font-family: "Aref Ruqaa", "Amiri", serif;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--red);
-      box-shadow: 0 14px 32px rgba(229, 9, 20, 0.14);
+    /* طبقات الدخولية والترحيب */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: radial-gradient(circle at top, #521827 0%, #140f11 75%);
+      transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s ease;
+      z-index: 999;
+    }
+    .overlay.hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .overlay.unlock-splash {
+      z-index: 1001;
+      background: radial-gradient(circle at center, #6c1e30 0%, #181114 78%);
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      background: var(--red-soft);
-      border: 1px solid var(--border);
-      color: #ff9499;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      font-weight: bold;
-    }
-
-    .title {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 5px;
-      line-height: 1.45;
-    }
-
-    body[data-device="desktop"] .title { font-size: 18px; }
-
-    .meta {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .file-tag {
-      font-size: 11px;
-      color: #fca5a5;
-      margin-top: 7px;
-      direction: ltr;
-      text-align: right;
-    }
-
-    .watch-btn {
-      display: block;
+    .card-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--cream);
+      color: var(--burgundy-deep);
+      border: 6px solid var(--burgundy);
+      border-radius: 24px;
+      padding: 36px 26px;
       text-align: center;
-      text-decoration: none;
-      padding: 11px 14px;
-      border-radius: 11px;
-      background: linear-gradient(90deg, var(--red) 0%, #b3060f 100%);
-      color: #fff;
-      font-weight: bold;
-      font-size: 13px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      animation: popIn 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .watch-btn:hover { opacity: 0.94; }
-
-    .add-box {
-      margin-top: 28px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .add-box h2 {
-      font-size: 15px;
+    .en-script {
+      font-family: "Alex Brush", cursive;
+      font-size: 44px;
+      color: var(--rose);
+      line-height: 1.05;
       margin-bottom: 6px;
     }
-
-    .add-box h2 span { color: var(--red); }
-
-    .add-hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 12px;
+    .card-box h1, .card-box h2 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      font-weight: 700;
+    }
+    .lead {
+      font-family: "Amiri", serif;
+      font-size: 20px;
+      line-height: 1.8;
+      color: #5b3740;
+      margin: 0 0 22px;
+    }
+    .hint-pill {
+      font-family: "Amiri", serif;
+      font-size: 19px;
+      color: var(--burgundy);
+      background: rgba(158, 27, 50, 0.09);
+      border: 1px solid rgba(197, 155, 99, 0.55);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
     }
 
-    .add-form {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+    .pass-input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      background: #fffdf9;
+      color: var(--burgundy-deep);
+      font-family: "Amiri", serif;
+      font-size: 28px;
+      text-align: center;
+      letter-spacing: 10px;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .pass-input:focus {
+      border-color: var(--burgundy-btn);
+      box-shadow: 0 0 0 4px rgba(108, 30, 48, 0.14);
+    }
+    .shake {
+      animation: shakeX 0.35s ease;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
     }
 
-    .add-form input {
-      flex: 1;
-      min-width: 170px;
-    }
-
-    .btn-red {
-      padding: 10px 18px;
-      border-radius: 11px;
+    .btn-primary {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px 24px;
       border: none;
-      background: var(--red);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7d2438, #4d1422);
       color: #fff;
-      font-weight: bold;
-      font-size: 13px;
+      font-family: "Amiri", serif;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(89, 28, 43, 0.35);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .error-msg {
+      min-height: 26px;
+      margin-top: 12px;
+      font-family: "Amiri", serif;
+      font-size: 18px;
+      color: #b00020;
+    }
+
+    /* دخولية ما بعد كلمة السر */
+    .splash-text {
+      text-align: center;
+      color: var(--cream);
+      animation: popIn 0.7s ease;
+    }
+    .splash-heart {
+      font-size: 64px;
+      color: #f3c4cf;
+      animation: pulseHeart 1.4s ease-in-out infinite;
+    }
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+    .splash-text h2 {
+      font-size: 40px;
+      margin: 10px 0 8px;
+    }
+    .splash-text p {
+      font-family: "Amiri", serif;
+      font-size: 22px;
+      color: #f3d5c3;
+      margin: 0;
+    }
+
+    /* البطاقة الرئيسية */
+    #app {
+      display: none;
+      width: 100%;
+      max-width: 780px;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      animation: popIn 0.6s ease;
+    }
+
+    .nav-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(245, 238, 227, 0.08);
+      border: 1px solid rgba(197, 155, 99, 0.35);
+      padding: 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: #f5eee3;
+      font-family: "Amiri", serif;
+      font-size: 19px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+    .nav-btn.active {
+      background: var(--cream);
+      color: var(--burgundy-deep);
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    .nav-btn:active { transform: scale(0.97); }
+
+    .page {
+      display: none;
+      width: 100%;
+      min-height: 760px;
+      background: var(--cream);
+      color: var(--burgundy-deep);
+      border: 10px solid var(--burgundy);
+      border-radius: 22px;
+      padding: 34px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeTab 0.4s ease;
+    }
+    .page.active { display: flex; }
+    @keyframes fadeTab {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bunting {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 18px;
+    }
+    .flag {
+      width: 0;
+      height: 0;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-top: 34px solid #7d2438;
+    }
+    .flag:nth-child(even) { border-top-color: var(--gold); }
+
+    .hero-wrap {
+      position: relative;
+      height: 430px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #cbb79d;
+      background: #221b1d;
+    }
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+    .hero-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 20px 22px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      color: #f8f2e8;
+      font-family: "Amiri", serif;
+      font-size: 21px;
+      text-align: center;
+    }
+
+    .envelope {
+      margin-top: 22px;
+      background: var(--burgundy-btn);
+      color: #f8ebe2;
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      border: 2px dashed rgba(248, 235, 226, 0.45);
+    }
+    .envelope .en {
+      font-family: "Alex Brush", cursive;
+      font-size: 46px;
+      color: #f3d5c3;
+      line-height: 1.05;
+    }
+    .envelope .name {
+      font-size: 46px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .envelope .sub {
+      font-family: "Amiri", serif;
+      font-size: 20px;
+      opacity: 0.92;
+    }
+
+    .letter {
+      margin: auto 0;
+      text-align: center;
+      padding: 16px 8px;
+    }
+    .heart {
+      font-size: 54px;
+      color: var(--rose);
+      margin-bottom: 14px;
+    }
+    .letter p {
+      font-family: "Aref Ruqaa", "Amiri", serif;
+      font-size: 27px;
+      line-height: 2.05;
+      margin: 0 0 20px;
+    }
+    .years {
+      display: inline-block;
+      padding: 10px 26px;
+      border: 2px solid var(--rose);
+      border-radius: 999px;
+      font-family: "Amiri", serif;
+      font-size: 21px;
+      background: rgba(158, 27, 50, 0.07);
+    }
+
+    .vinyl-wrap {
+      margin: auto;
+      text-align: center;
+    }
+    .vinyl {
+      width: 290px;
+      height: 290px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(#121212 0, #121212 4px, #2b2b2b 5px, #121212 8px);
+      margin: 0 auto 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 8px solid var(--gold);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+      animation: spinSlow 18s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-label {
+      width: 114px;
+      height: 114px;
+      border-radius: 50%;
+      background: var(--burgundy-btn);
+      color: #f7efe4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      padding: 10px;
+    }
+    .listen-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: linear-gradient(135deg, #7d2438, #4d1422);
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 999px;
+      font-family: "Amiri", serif;
+      font-size: 24px;
+      box-shadow: 0 12px 26px rgba(89, 28, 43, 0.35);
+    }
+    .song-note {
+      margin-top: 14px;
+      font-family: "Amiri", serif;
+      font-size: 19px;
+      color: #6b4b52;
+    }
+
+    .footer-actions {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .step-btn {
+      flex: 1;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(197, 155, 99, 0.5);
+      background: rgba(245, 238, 227, 0.12);
+      color: var(--cream);
+      font-family: "Amiri", serif;
+      font-size: 20px;
       cursor: pointer;
     }
+    .step-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
 
-    @media (max-width: 560px) {
-      body:not([data-device]) .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    @media (max-width: 600px) {
+      .page { padding: 22px; min-height: 640px; border-width: 7px; }
+      .hero-wrap { height: 320px; }
+      .letter p { font-size: 22px; line-height: 1.9; }
+      .vinyl { width: 230px; height: 230px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <div class="brand-group">
-        <div class="brand"><span class="orn">✦</span>CINEMA <span>BOX</span><span class="orn">✦</span></div>
-        <span class="device-pill" id="deviceBadge">جاري التحديد...</span>
-      </div>
 
-      <div class="mode-switch">
-        <button type="button" class="mode-btn" data-mode="auto" onclick="setDeviceMode('auto')">تلقائي</button>
-        <button type="button" class="mode-btn" data-mode="mobile" onclick="setDeviceMode('mobile')">جوال</button>
-        <button type="button" class="mode-btn" data-mode="tablet" onclick="setDeviceMode('tablet')">آيباد</button>
-        <button type="button" class="mode-btn" data-mode="desktop" onclick="setDeviceMode('desktop')">كمبيوتر</button>
-      </div>
-    </div>
-
-    <div class="orn-divider">◈ ✦ ◈ ✦ ◈</div>
-
-    <div class="toolbar">
-      <div class="tabs">
-        <button type="button" class="tab active" onclick="filterList('all', this)">✦ الكل</button>
-        <button type="button" class="tab" onclick="filterList('فيلم', this)">🎬 أفلام</button>
-        <button type="button" class="tab" onclick="filterList('مسلسل', this)">📺 مسلسلات</button>
-      </div>
-
-      <div class="right-tools">
-        <input type="text" id="searchInput" placeholder="ابحث عن فيلم أو مسلسل..." oninput="render()" />
-        <select id="sortSelect" class="pc-only" onchange="render()">
-          <option value="default">ترتيب: افتراضي</option>
-          <option value="title">ترتيب: الاسم</option>
-          <option value="type">ترتيب: النوع</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="grid" id="grid"></div>
-
-    <div class="add-box">
-      <h2><span>✦</span> إضافة عمل إلى القائمة</h2>
-      <p class="add-hint">اكتب اسم ملف الفيديو الموجود في المستودع (مثل: movie3.mp4) أو أضف الأعمال مباشرة في ملف movies.js</p>
-      <form class="add-form" id="addForm">
-        <input type="text" id="newTitle" placeholder="اسم الفيلم أو المسلسل" required />
-        <select id="newKind">
-          <option value="فيلم">فيلم</option>
-          <option value="مسلسل">مسلسل</option>
-        </select>
-        <input type="text" id="newMeta" placeholder="السنة أو الموسم (مثال: 2026)" />
-        <input type="text" id="newFile" placeholder="اسم الملف في المستودع (مثال: movie3.mp4)" required />
-        <button type="submit" class="btn-red">+ إضافة</button>
-      </form>
+  <!-- 1. دخولية ترحيبية أول ما يفتح الرابط -->
+  <div id="welcomeOverlay" class="overlay">
+    <div class="card-box">
+      <div class="en-script">Welcome, my love</div>
+      <h1>أهلاً بكِ يا فطوم</h1>
+      <p class="lead">
+        في زاوية صغيرة صممتها لكِ بكل حب، فيها حكايتنا، وكلام من القلب، وأغنية تشبه أيامنا.
+      </p>
+      <button class="btn-primary" onclick="goToLock()">ابدئي فتح الإهداء ♥</button>
     </div>
   </div>
 
-  <script src="movies.js"></script>
+  <!-- 2. شاشة كلمة السر -->
+  <div id="lockOverlay" class="overlay hidden">
+    <div id="lockBox" class="card-box">
+      <div class="en-script">Secret Key</div>
+      <h2>إهداء خاص لـ فطوم</h2>
+      <div class="hint-pill">تلميح: كلمة السر هي رمز سري لتلفونج</div>
+      <input
+        id="passInput"
+        class="pass-input"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="••••"
+        autocomplete="off"
+      />
+      <button class="btn-primary" onclick="unlockCard()">فتح البطاقة</button>
+      <div id="errorMsg" class="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- 3. دخولية أنيقة بعد فك الرمز -->
+  <div id="unlockSplash" class="overlay unlock-splash hidden">
+    <div class="splash-text">
+      <div class="splash-heart">♥</div>
+      <h2>نورتِ حكايتنا يا فطوم</h2>
+      <p>أربع سنين من المحبة… وبداية سنة خامسة أجمل بإذن الله</p>
+    </div>
+  </div>
+
+  <!-- 4. محتوى البطاقة -->
+  <main id="app">
+    <nav class="nav-bar" aria-label="أقسام البطاقة">
+      <button class="nav-btn active" data-tab="0" onclick="showTab(0)">الغلاف</button>
+      <button class="nav-btn" data-tab="1" onclick="showTab(1)">الرسالة</button>
+      <button class="nav-btn" data-tab="2" onclick="showTab(2)">سنة أحبك أضل</button>
+    </nav>
+
+    <!-- الصفحة 1: الغلاف -->
+    <section class="page active" data-page="0">
+      <div>
+        <div class="bunting">
+          <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+          <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+        </div>
+        <div class="hero-wrap">
+          <img
+            src="https://cdn.discordapp.com/attachments/1008356039302852712/1587139777717600426/IMG_8698.png?ex=6b33da9a&is=6b32891a&hm=016396575db07dffc6997acbcc0d399a15b4e34fc3937613036ecead375a55b4&"
+            alt="صورتنا معاً"
+            class="hero-img"
+          />
+          <div class="hero-caption">بداية حكايتنا... حيث كل شيء يبدأ بهدوء ويبقى في القلب</div>
+        </div>
+      </div>
+      <div class="envelope">
+        <div class="en">For you love</div>
+        <div class="name">فطوم</div>
+        <div class="sub">رسالة خاصة لا تشبه أي رسالة</div>
+      </div>
+    </section>
+
+    <!-- الصفحة 2: الرسالة -->
+    <section class="page" data-page="1">
+      <div class="bunting">
+        <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+      </div>
+      <div class="letter">
+        <div class="heart">♥</div>
+        <p>
+          يا فطوم، كيف مرت الأيام كذا بسرعة؟ أربع سنين كاملة عدّت، وما زال حضورك
+          هو أرقّ ما عرفت وأجمل ما سكن أيامي. فيكِ طيبة نادرة، وضحكة تردّ الروح،
+          وقلب يخلّي الدنيا أهون مهما ثقلت.
+        </p>
+        <p>
+          كل سنة كنتِ تكبرين في عيني أكثر، واليوم وإحنا داخلين السنة الخامسة،
+          أتمنى تبقى أيّامنا دايم عامرة بالمحبة والسكينة، وتظلين إنتِ النعمة
+          اللي أحمد الله عليها كل يوم.
+        </p>
+        <p>
+          لو أعيد اختيار العمر ألف مرة، لاخترتكِ في كل مرة، لأن وجودكِ يخلّي
+          العادي استثنائياً، والبعيد قريباً، والقادم دائماً أمل.
+        </p>
+        <div class="years">4 سنوات مرّت ♥ ودخلنا السنة الخامسة</div>
+      </div>
+      <div></div>
+    </section>
+
+    <!-- الصفحة 3: الأغنية -->
+    <section class="page" data-page="2">
+      <div class="bunting">
+        <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+      </div>
+      <div class="vinyl-wrap">
+        <div class="vinyl">
+          <div class="vinyl-label">سنة أحبك أضل</div>
+        </div>
+        <a
+          class="listen-btn"
+          href="https://drive.google.com/file/d/1G45jZpj8iyVjv6cN3cpzCp58Bqi9CuL1/view?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >اضغط هنا للاستماع</a>
+        <div class="song-note">سنة أحبك أضل — إهداء لـ فطوم</div>
+      </div>
+      <div></div>
+    </section>
+
+    <div class="footer-actions">
+      <button id="prevBtn" class="step-btn" onclick="prevTab()" disabled>← السابق</button>
+      <button id="nextBtn" class="step-btn" onclick="nextTab()">التالي →</button>
+    </div>
+  </main>
+
   <script>
-    const baseMovies = Array.isArray(window.MOVIES_DATA) ? MOVIES_DATA : (typeof MOVIES_DATA !== "undefined" ? MOVIES_DATA : []);
-    const extraMovies = JSON.parse(localStorage.getItem("cb_extra_movies_v2") || "[]");
-    let items = [...extraMovies, ...baseMovies];
-    let currentType = "all";
-    let deviceMode = localStorage.getItem("cb_device_mode") || "auto";
+    const CORRECT_PASS = "0306";
+    let currentTab = 0;
 
-    function detectAutoDevice() {
-      const w = window.innerWidth;
-      const ua = navigator.userAgent || "";
-      const isIPad = /iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      if (w < 640) return "mobile";
-      if (isIPad || (w >= 640 && w <= 1024)) return "tablet";
-      return "desktop";
+    function goToLock() {
+      document.getElementById("welcomeOverlay").classList.add("hidden");
+      const lockOverlay = document.getElementById("lockOverlay");
+      lockOverlay.classList.remove("hidden");
+      setTimeout(() => document.getElementById("passInput").focus(), 250);
     }
 
-    function applyDeviceLayout() {
-      const active = deviceMode === "auto" ? detectAutoDevice() : deviceMode;
-      document.body.setAttribute("data-device", active);
+    function unlockCard() {
+      const input = document.getElementById("passInput");
+      const errorMsg = document.getElementById("errorMsg");
+      const lockBox = document.getElementById("lockBox");
 
-      const names = {
-        mobile: "وضع الجوال",
-        tablet: "وضع الآيباد",
-        desktop: "وضع الكمبيوتر"
-      };
-      document.getElementById("deviceBadge").textContent =
-        deviceMode === "auto" ? `${names[active]} (تلقائي)` : names[active];
+      if (input.value.trim() === CORRECT_PASS) {
+        errorMsg.textContent = "";
+        document.getElementById("lockOverlay").classList.add("hidden");
 
-      document.querySelectorAll(".mode-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.mode === deviceMode);
+        const splash = document.getElementById("unlockSplash");
+        splash.classList.remove("hidden");
+
+        setTimeout(() => {
+          splash.classList.add("hidden");
+          document.getElementById("app").style.display = "flex";
+          showTab(0);
+        }, 1900);
+      } else {
+        errorMsg.textContent = "الرمز غير صحيح، جرّبي مرة ثانية ♥";
+        lockBox.classList.remove("shake");
+        void lockBox.offsetWidth;
+        lockBox.classList.add("shake");
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    function showTab(index) {
+      currentTab = index;
+      document.querySelectorAll(".nav-btn").forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
       });
-    }
-
-    function setDeviceMode(mode) {
-      deviceMode = mode;
-      localStorage.setItem("cb_device_mode", mode);
-      applyDeviceLayout();
-    }
-
-    function filterList(type, btn) {
-      currentType = type;
-      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      render();
-    }
-
-    function render() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const sortEl = document.getElementById("sortSelect");
-      const sortBy = sortEl ? sortEl.value : "default";
-      const grid = document.getElementById("grid");
-
-      let list = items.filter(x => {
-        const okType = currentType === "all" || x.type === currentType;
-        const okQuery = !q || x.title.toLowerCase().includes(q) || (x.meta || "").toLowerCase().includes(q);
-        return okType && okQuery;
+      document.querySelectorAll(".page").forEach((page, i) => {
+        page.classList.toggle("active", i === index);
       });
-
-      if (sortBy === "title") {
-        list = [...list].sort((a, b) => a.title.localeCompare(b.title, "ar"));
-      } else if (sortBy === "type") {
-        list = [...list].sort((a, b) => a.type.localeCompare(b.type, "ar"));
-      }
-
-      if (!list.length) {
-        grid.innerHTML = `<p style="color:#a1a1aa; grid-column:1/-1; text-align:center; padding:24px;">لا توجد أعمال مطابقة.</p>`;
-        return;
-      }
-
-      const activeDevice = document.body.getAttribute("data-device") || "desktop";
-
-      grid.innerHTML = list.map(item => {
-        const url = `watch.html?title=${encodeURIComponent(item.title)}&type=${encodeURIComponent(item.type)}&meta=${encodeURIComponent(item.meta || "")}&file=${encodeURIComponent(item.file)}&device=${encodeURIComponent(activeDevice)}`;
-        return `
-          <div class="card">
-            <div>
-              <span class="badge">✦ ${item.type}</span>
-              <div class="title">${item.title}</div>
-              <div class="meta">${item.meta || "عمل جاهز"}</div>
-              <div class="file-tag">${item.file}</div>
-            </div>
-            <a class="watch-btn" href="${url}">▶ تشغيل الآن</a>
-          </div>
-        `;
-      }).join("");
+      document.getElementById("prevBtn").disabled = index === 0;
+      document.getElementById("nextBtn").disabled = index === 2;
     }
 
-    document.getElementById("addForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = document.getElementById("newTitle").value.trim();
-      const type = document.getElementById("newKind").value;
-      const meta = document.getElementById("newMeta").value.trim() || "2026";
-      const file = document.getElementById("newFile").value.trim();
-      if (!title || !file) return;
+    function nextTab() {
+      if (currentTab < 2) showTab(currentTab + 1);
+    }
 
-      const added = { title, type, meta, file };
-      extraMovies.unshift(added);
-      localStorage.setItem("cb_extra_movies_v2", JSON.stringify(extraMovies));
-      items = [...extraMovies, ...baseMovies];
-      e.target.reset();
-      render();
+    function prevTab() {
+      if (currentTab > 0) showTab(currentTab - 1);
+    }
+
+    document.getElementById("passInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlockCard();
     });
-
-    window.addEventListener("resize", () => {
-      if (deviceMode === "auto") {
-        applyDeviceLayout();
-        render();
-      }
-    });
-
-    applyDeviceLayout();
-    render();
   </script>
 </body>
 </html>
