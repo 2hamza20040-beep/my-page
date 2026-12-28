@@ -9,12 +9,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #161113;
+      --bg-dark: #140f11;
       --burgundy: #591c2b;
-      --burgundy-deep: #3a1921;
+      --burgundy-deep: #37151e;
       --burgundy-btn: #6c1e30;
       --cream: #f5eee3;
       --gold: #c59b63;
+      --gold-bright: #e5c694;
       --rose: #9e1b32;
     }
 
@@ -22,7 +23,9 @@
     html, body { margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #36131c 0%, var(--bg-dark) 68%);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(125, 36, 56, 0.35), transparent 55%),
+        radial-gradient(circle at top, #36131c 0%, var(--bg-dark) 72%);
       color: var(--cream);
       font-family: "Aref Ruqaa", "Amiri", serif;
       display: flex;
@@ -31,6 +34,32 @@
       justify-content: center;
       padding: 20px;
       overflow-x: hidden;
+    }
+
+    /* طبقة قلوب خفيفة بعد الدخول */
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+    .hearts-layer.active { opacity: 1; }
+    .floating-heart {
+      position: absolute;
+      top: -30px;
+      color: rgba(229, 198, 148, 0.55);
+      font-size: 18px;
+      animation: fallHeart linear forwards;
+      text-shadow: 0 0 12px rgba(158, 27, 50, 0.45);
+    }
+    @keyframes fallHeart {
+      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.9; }
+      88% { opacity: 0.7; }
+      100% { transform: translateY(108vh) translateX(26px) rotate(24deg); opacity: 0; }
     }
 
     /* طبقات الدخولية والترحيب */
@@ -42,7 +71,7 @@
       justify-content: center;
       padding: 22px;
       background: radial-gradient(circle at top, #521827 0%, #140f11 75%);
-      transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s ease;
+      transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
       z-index: 999;
     }
     .overlay.hidden {
@@ -53,7 +82,8 @@
     }
     .overlay.unlock-splash {
       z-index: 1001;
-      background: radial-gradient(circle at center, #6c1e30 0%, #181114 78%);
+      background:
+        radial-gradient(circle at center, rgba(125, 36, 56, 0.72), rgba(20, 15, 17, 0.96) 76%);
     }
 
     .card-box {
@@ -62,11 +92,13 @@
       background: var(--cream);
       color: var(--burgundy-deep);
       border: 6px solid var(--burgundy);
+      outline: 2px solid rgba(197, 155, 99, 0.7);
+      outline-offset: -11px;
       border-radius: 24px;
       padding: 36px 26px;
       text-align: center;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
-      animation: popIn 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.58);
+      animation: popIn 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes popIn {
       from { opacity: 0; transform: translateY(18px) scale(0.97); }
@@ -121,9 +153,7 @@
       border-color: var(--burgundy-btn);
       box-shadow: 0 0 0 4px rgba(108, 30, 48, 0.14);
     }
-    .shake {
-      animation: shakeX 0.35s ease;
-    }
+    .shake { animation: shakeX 0.35s ease; }
     @keyframes shakeX {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-8px); }
@@ -159,12 +189,28 @@
     .splash-text {
       text-align: center;
       color: var(--cream);
-      animation: popIn 0.7s ease;
+      animation: popIn 0.75s ease;
+    }
+    .splash-halo {
+      width: 106px;
+      height: 106px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(229, 198, 148, 0.75);
+      box-shadow: 0 0 36px rgba(229, 198, 148, 0.28);
+      animation: haloPulse 1.8s ease-in-out infinite;
     }
     .splash-heart {
-      font-size: 64px;
+      font-size: 58px;
       color: #f3c4cf;
       animation: pulseHeart 1.4s ease-in-out infinite;
+    }
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(0.96); box-shadow: 0 0 22px rgba(229, 198, 148, 0.22); }
+      50% { transform: scale(1.06); box-shadow: 0 0 46px rgba(229, 198, 148, 0.48); }
     }
     @keyframes pulseHeart {
       0%, 100% { transform: scale(1); }
@@ -183,13 +229,15 @@
 
     /* البطاقة الرئيسية */
     #app {
+      position: relative;
+      z-index: 3;
       display: none;
       width: 100%;
       max-width: 780px;
       flex-direction: column;
       align-items: center;
       gap: 18px;
-      animation: popIn 0.6s ease;
+      animation: popIn 0.65s ease;
     }
 
     .nav-bar {
@@ -199,7 +247,7 @@
       justify-content: center;
       gap: 10px;
       background: rgba(245, 238, 227, 0.08);
-      border: 1px solid rgba(197, 155, 99, 0.35);
+      border: 1px solid rgba(197, 155, 99, 0.42);
       padding: 10px;
       border-radius: 999px;
       backdrop-filter: blur(8px);
@@ -214,7 +262,7 @@
       padding: 10px 20px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
     }
     .nav-btn.active {
       background: var(--cream);
@@ -225,8 +273,9 @@
     .nav-link {
       background: linear-gradient(135deg, #7d2438, #4d1422);
       color: #fff;
-      border: 1px solid rgba(197, 155, 99, 0.55);
+      border: 1px solid rgba(229, 198, 148, 0.6);
     }
+    .nav-link:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35); }
     .nav-btn:active, .nav-link:active { transform: scale(0.97); }
 
     .page {
@@ -236,17 +285,28 @@
       background: var(--cream);
       color: var(--burgundy-deep);
       border: 10px solid var(--burgundy);
-      border-radius: 22px;
-      padding: 34px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      outline: 2px solid rgba(197, 155, 99, 0.65);
+      outline-offset: -16px;
+      border-radius: 24px;
+      padding: 36px 34px;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.5);
       flex-direction: column;
       justify-content: space-between;
-      animation: fadeTab 0.4s ease;
     }
     .page.active { display: flex; }
-    @keyframes fadeTab {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .page.slide-next {
+      animation: slideFromRight 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .page.slide-prev {
+      animation: slideFromLeft 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes slideFromRight {
+      from { opacity: 0; transform: translateX(-28px) scale(0.99); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes slideFromLeft {
+      from { opacity: 0; transform: translateX(28px) scale(0.99); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
     }
 
     .bunting {
@@ -260,13 +320,22 @@
       border-left: 20px solid transparent;
       border-right: 20px solid transparent;
       border-top: 34px solid #7d2438;
+      transform-origin: top center;
+      animation: flagSway 3.8s ease-in-out infinite;
     }
-    .flag:nth-child(even) { border-top-color: var(--gold); }
+    .flag:nth-child(even) {
+      border-top-color: var(--gold);
+      animation-delay: -1.4s;
+    }
+    @keyframes flagSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
 
     .hero-wrap {
       position: relative;
       height: 430px;
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       border: 3px solid #cbb79d;
       background: #221b1d;
@@ -277,12 +346,14 @@
       object-fit: cover;
       object-position: center 25%;
       display: block;
+      transition: transform 0.8s ease;
     }
+    .hero-wrap:hover .hero-img { transform: scale(1.03); }
     .hero-caption {
       position: absolute;
       inset: auto 0 0 0;
       padding: 20px 22px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.86));
       color: #f8f2e8;
       font-family: "Amiri", serif;
       font-size: 21px;
@@ -291,12 +362,12 @@
 
     .envelope {
       margin-top: 22px;
-      background: var(--burgundy-btn);
+      background: linear-gradient(155deg, #742034, var(--burgundy-btn) 60%, #4b1422);
       color: #f8ebe2;
       border-radius: 18px;
       padding: 28px 24px;
       text-align: center;
-      border: 2px dashed rgba(248, 235, 226, 0.45);
+      border: 2px solid rgba(229, 198, 148, 0.52);
     }
     .envelope .en {
       font-family: "Alex Brush", cursive;
@@ -324,6 +395,7 @@
       font-size: 54px;
       color: var(--rose);
       margin-bottom: 14px;
+      animation: pulseHeart 2.4s ease-in-out infinite;
     }
     .letter p {
       font-family: "Aref Ruqaa", "Amiri", serif;
@@ -384,7 +456,9 @@
       font-family: "Amiri", serif;
       font-size: 24px;
       box-shadow: 0 12px 26px rgba(89, 28, 43, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
+    .listen-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(89, 28, 43, 0.45); }
     .song-note {
       margin-top: 14px;
       font-family: "Amiri", serif;
@@ -402,20 +476,52 @@
       flex: 1;
       padding: 13px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(197, 155, 99, 0.5);
+      border: 1px solid rgba(197, 155, 99, 0.55);
       background: rgba(245, 238, 227, 0.12);
       color: var(--cream);
       font-family: "Amiri", serif;
       font-size: 20px;
       cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
     }
+    .step-btn:hover:not(:disabled) { background: rgba(245, 238, 227, 0.2); transform: translateY(-1px); }
     .step-btn:disabled {
       opacity: 0.35;
       cursor: not-allowed;
     }
 
+    .bridge-banner {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 22px;
+      border-radius: 20px;
+      background: rgba(245, 238, 227, 0.07);
+      border: 1px solid rgba(197, 155, 99, 0.45);
+    }
+    .bridge-banner span {
+      font-family: "Amiri", serif;
+      font-size: 19px;
+      color: #f3d5c3;
+    }
+    .bridge-cta {
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--burgundy-deep);
+      font-family: "Amiri", serif;
+      font-size: 19px;
+      font-weight: 700;
+      transition: transform 0.2s ease;
+    }
+    .bridge-cta:hover { transform: translateY(-1px); }
+
     @media (max-width: 600px) {
-      .page { padding: 22px; min-height: 640px; border-width: 7px; }
+      .page { padding: 22px 18px; min-height: 640px; border-width: 7px; outline-offset: -11px; }
       .hero-wrap { height: 320px; }
       .letter p { font-size: 22px; line-height: 1.9; }
       .vinyl { width: 230px; height: 230px; }
@@ -423,6 +529,9 @@
   </style>
 </head>
 <body>
+
+  <!-- قلوب خفيفة بعد فك الرمز -->
+  <div id="heartsLayer" class="hearts-layer" aria-hidden="true"></div>
 
   <!-- 1. دخولية ترحيبية أول ما يفتح الرابط -->
   <div id="welcomeOverlay" class="overlay">
@@ -459,7 +568,9 @@
   <!-- 3. دخولية أنيقة بعد فك الرمز -->
   <div id="unlockSplash" class="overlay unlock-splash hidden">
     <div class="splash-text">
-      <div class="splash-heart">♥</div>
+      <div class="splash-halo">
+        <div class="splash-heart">♥</div>
+      </div>
       <h2>نورتِ حكايتنا يا فطوم</h2>
       <p>أربع سنين من المحبة… وبداية سنة خامسة أجمل بإذن الله</p>
     </div>
@@ -549,11 +660,35 @@
       <button id="prevBtn" class="step-btn" onclick="prevTab()" disabled>← السابق</button>
       <button id="nextBtn" class="step-btn" onclick="nextTab()">التالي →</button>
     </div>
+
+    <div class="bridge-banner">
+      <span>فيه ألبوم صور وكلام أكثر ينتظرونك في صفحة الذكريات</span>
+      <a class="bridge-cta" href="./memories.html">افتح الذكريات ←</a>
+    </div>
   </main>
 
   <script>
     const CORRECT_PASS = "0306";
     let currentTab = 0;
+    let heartsInterval = null;
+
+    function startHearts() {
+      const layer = document.getElementById("heartsLayer");
+      layer.classList.add("active");
+      if (heartsInterval) return;
+
+      const glyphs = ["♥", "✦", "♡"];
+      heartsInterval = setInterval(() => {
+        const el = document.createElement("span");
+        el.className = "floating-heart";
+        el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+        el.style.left = (Math.random() * 96) + "%";
+        el.style.fontSize = (14 + Math.random() * 14) + "px";
+        el.style.animationDuration = (5.5 + Math.random() * 4) + "s";
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 10000);
+      }, 650);
+    }
 
     function goToLock() {
       document.getElementById("welcomeOverlay").classList.add("hidden");
@@ -573,12 +708,13 @@
 
         const splash = document.getElementById("unlockSplash");
         splash.classList.remove("hidden");
+        startHearts();
 
         setTimeout(() => {
           splash.classList.add("hidden");
           document.getElementById("app").style.display = "flex";
-          showTab(0);
-        }, 1900);
+          showTab(0, "next");
+        }, 2000);
       } else {
         errorMsg.textContent = "الرمز غير صحيح، جرّبي مرة ثانية ♥";
         lockBox.classList.remove("shake");
@@ -589,24 +725,30 @@
       }
     }
 
-    function showTab(index) {
+    function showTab(index, direction = null) {
+      const dir = direction || (index >= currentTab ? "next" : "prev");
       currentTab = index;
+
       document.querySelectorAll(".nav-btn").forEach((btn, i) => {
         btn.classList.toggle("active", i === index);
       });
       document.querySelectorAll(".page").forEach((page, i) => {
-        page.classList.toggle("active", i === index);
+        page.classList.remove("active", "slide-next", "slide-prev");
+        if (i === index) {
+          void page.offsetWidth;
+          page.classList.add("active", dir === "prev" ? "slide-prev" : "slide-next");
+        }
       });
       document.getElementById("prevBtn").disabled = index === 0;
       document.getElementById("nextBtn").disabled = index === 2;
     }
 
     function nextTab() {
-      if (currentTab < 2) showTab(currentTab + 1);
+      if (currentTab < 2) showTab(currentTab + 1, "next");
     }
 
     function prevTab() {
-      if (currentTab > 0) showTab(currentTab - 1);
+      if (currentTab > 0) showTab(currentTab - 1, "prev");
     }
 
     document.getElementById("passInput").addEventListener("keydown", (e) => {
