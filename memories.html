@@ -286,18 +286,25 @@
       background: var(--cream-soft);
       color: var(--burgundy-deep);
       font-family: "Amiri", serif;
-      font-size: 24px;
+      font-size: 22px;
       text-align: center;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       outline: none;
     }
     .unlock-card input:focus {
       border-color: var(--burgundy-btn);
       box-shadow: 0 0 0 4px rgba(108, 30, 48, 0.14);
     }
+    .live-format {
+      min-height: 22px;
+      margin-top: 6px;
+      font-family: "Amiri", serif;
+      font-size: 16px;
+      color: #7a4f5a;
+    }
     .unlock-card button {
       width: 100%;
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 13px;
       border: none;
       border-radius: 999px;
@@ -342,10 +349,12 @@
       <input
         id="codeInput"
         type="text"
-        inputmode="numeric"
-        placeholder="2004/3/25"
+        inputmode="text"
+        placeholder="مثال: 2004/3/25 أو 2004-03-25"
         autocomplete="off"
+        dir="ltr"
       />
+      <div id="liveFormat" class="live-format"></div>
       <button onclick="openMemories()">فتح الأرشيف ♥</button>
       <div id="gateErr" class="err"></div>
     </div>
@@ -445,26 +454,58 @@
   </div>
 
   <script>
-    const VALID_KEYS = new Set(["2004/3/25", "2004-3-25", "20040325", "25/3/2004", "25-3-2004"]);
+    const codeInput = document.getElementById("codeInput");
+    const liveFormat = document.getElementById("liveFormat");
 
-    function normalizeKey(v) {
-      return v.trim().replace(/\s+/g, "").replace(/\\/g, "/");
+    function parseBirthDate(raw) {
+      const cleaned = raw
+        .trim()
+        .replace(/[٠-٩]/g, (d) => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)])
+        .replace(/[\\.\-_\s]+/g, "/");
+
+      if (/^\d{8}$/.test(cleaned)) {
+        return `${cleaned.slice(0, 4)}/${Number(cleaned.slice(4, 6))}/${Number(cleaned.slice(6, 8))}`;
+      }
+
+      const parts = cleaned.split("/").filter(Boolean);
+      if (parts.length !== 3) return null;
+
+      let year, month, day;
+      if (parts[0].length === 4) {
+        [year, month, day] = parts;
+      } else if (parts[2].length === 4) {
+        [day, month, year] = parts;
+      } else {
+        return null;
+      }
+
+      const y = Number(year);
+      const m = Number(month);
+      const d = Number(day);
+      if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+
+      return `${y}/${m}/${d}`;
     }
 
+    codeInput.addEventListener("input", () => {
+      const parsed = parseBirthDate(codeInput.value);
+      liveFormat.textContent = parsed ? `الصيغة المقروءة: ${parsed}` : "";
+    });
+
     function openMemories() {
-      const input = document.getElementById("codeInput");
       const gateCard = document.getElementById("gateCard");
       const err = document.getElementById("gateErr");
+      const parsed = parseBirthDate(codeInput.value);
 
-      if (VALID_KEYS.has(normalizeKey(input.value))) {
+      if (parsed === "2004/3/25") {
         err.textContent = "";
         document.getElementById("gate").classList.add("hidden");
       } else {
-        err.textContent = "تأكد من التاريخ (مثال: 2004/3/25) ♥";
+        err.textContent = "اكتب التاريخ مع فواصل واضحة مثل 2004/3/25 أو 2004-03-25 ♥";
         gateCard.classList.remove("shake");
         void gateCard.offsetWidth;
         gateCard.classList.add("shake");
-        input.focus();
+        codeInput.focus();
       }
     }
 
@@ -477,7 +518,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.getElementById("codeInput").addEventListener("keydown", (e) => {
+    codeInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") openMemories();
     });
   </script>
